@@ -1,0 +1,129 @@
+[
+  {
+    "id": "thyroid-history",
+    "type": "single",
+    "title": "Do you or a close family member have a history of medullary thyroid cancer or MEN2?",
+    "helper": "This helps your provider decide whether this treatment is safe for you.",
+    "required": true,
+    "options": [
+      {
+        "id": "no",
+        "label": "No"
+      },
+      {
+        "id": "not-sure",
+        "label": "I'm not sure",
+        "critical": "warn"
+      },
+      {
+        "id": "yes",
+        "label": "Yes",
+        "critical": "stop"
+      }
+    ],
+    "criticalMessage": "Your answer flags an important medical consideration. A provider will review it carefully before any prescription is written."
+  },
+  {
+    "id": "glp1-use",
+    "type": "single",
+    "title": "Have you used a GLP-1 medication in the past 6 months?",
+    "required": true,
+    "options": [
+      {
+        "id": "current",
+        "label": "Yes, currently taking"
+      },
+      {
+        "id": "stopped",
+        "label": "Yes, but I've stopped"
+      },
+      {
+        "id": "never",
+        "label": "No, never taken"
+      }
+    ]
+  },
+  {
+    "id": "symptoms",
+    "type": "multiple",
+    "title": "Which symptoms have you noticed recently?",
+    "helper": "Select all that apply.",
+    "required": true,
+    "options": [
+      {
+        "id": "fatigue",
+        "label": "Fatigue"
+      },
+      {
+        "id": "nausea",
+        "label": "Nausea"
+      },
+      {
+        "id": "thirst",
+        "label": "Increased thirst"
+      },
+      {
+        "id": "none",
+        "label": "None of the above",
+        "exclusive": true
+      }
+    ]
+  },
+  {
+    "id": "prescriptions",
+    "type": "yes-no",
+    "title": "Are you taking any prescription medications?",
+    "required": true,
+    "extraField": {
+      "label": "List medication names and doses",
+      "placeholder": "e.g. Lisinopril 10 mg daily, started 2024"
+    }
+  },
+  {
+    "id": "pharmacy",
+    "type": "short-text",
+    "title": "What is your preferred local pharmacy name?",
+    "inputLabel": "Pharmacy name",
+    "placeholder": "e.g. Neighborhood Pharmacy",
+    "required": true
+  },
+  {
+    "id": "history-notes",
+    "type": "long-text",
+    "title": "Share anything else your provider should know.",
+    "inputLabel": "Additional health history",
+    "required": false
+  },
+  {
+    "id": "goal-weight",
+    "type": "number",
+    "title": "What is your goal weight in pounds?",
+    "inputLabel": "Goal weight",
+    "unit": "lbs",
+    "min": 80,
+    "max": 600,
+    "required": true
+  },
+  {
+    "id": "blood-work-date",
+    "type": "date",
+    "title": "When was your most recent blood work?",
+    "inputLabel": "Lab test date",
+    "helper": "Leave blank if you haven't had blood work.",
+    "required": false
+  },
+  {
+    "id": "lab-results",
+    "type": "file",
+    "title": "Upload recent lab results (if available)",
+    "helper": "PDF or image, up to 10 MB.",
+    "required": false
+  },
+  {
+    "id": "signature",
+    "type": "signature",
+    "title": "Sign to confirm your answers are accurate",
+    "inputLabel": "Type your full legal name",
+    "required": true
+  }
+]

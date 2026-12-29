@@ -1,50 +1,44 @@
-name: Deploy NestJS App
+name: Deploy
 
 on:
   push:
     branches:
       - main
 
+concurrency: deploy
+
 jobs:
   deploy:
     runs-on: self-hosted
+    defaults:
+      run:
+        working-directory: /var/www/backend
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Pull latest code
+      - name: Get the latest code
         run: |
-          cd /var/www/backend
           git fetch --all
           git reset --hard origin/main
-          git pull origin main
 
-      - name: Set DATABASE_URL from GitHub Secrets
-        run: echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
+      - name: Install
+        run: yarn install --frozen-lockfile
 
-      - name: Install dependencies
+      - name: Build
+        run: yarn build
+
+      # Stops here, before the database is touched, if a setting is missing.
+      - name: Check settings
+        run: yarn config:check
+
+      - name: Unit tests
+        run: yarn test
+
+      - name: Migrate the database
+        run: yarn db:migrate
+
+      - name: Restart
         run: |
-          yarn install
-
-      - name: Generate prisma client
-        run: |
-          cd /var/www/backend
-          npx prisma generate
-
-      - name: Migrate prisma schema
-        run: |
-          cd /var/www/backend
-          npx prisma migrate deploy
-
-      - name: Build application
-        run: |
-          cd /var/www/backend
-          yarn build
-
-      - name: Deploy to VPS
-        run: |
-          cd /var/www/backend
-          pm2 stop backend || true
           pm2 delete backend || true
-          pm2 start dist/main.js --name "backend"
+          pm2 start dist/main.js --name backend
           pm2 save

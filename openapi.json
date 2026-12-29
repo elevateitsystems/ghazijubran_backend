@@ -1,397 +1,139 @@
 {
   "openapi": "3.0.0",
   "paths": {
-    "/api/status": {
+    "/api/v1/health": {
       "get": {
-        "description": "Returns basic runtime information about the running server.",
-        "operationId": "AppController_getApiStatus",
+        "operationId": "HealthController_check",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Server is up and running.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "example": {
-                    "ok": true,
-                    "message": "Server is running",
-                    "appName": "Write Xray Reports",
-                    "version": "0.0.1",
-                    "env": "development",
-                    "uptimeSec": 3600
-                  }
-                }
-              }
-            }
+            "description": ""
           }
         },
-        "summary": "Health check",
+        "summary": "Is the service and its database ready?",
         "tags": [
-          "App"
+          "Health"
         ]
       }
     },
-    "/api/test-chunk-stream": {
-      "get": {
-        "description": "Streams 10 text chunks using chunked transfer encoding. For development/testing only.",
-        "operationId": "AppController_chunkStream",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "A series of newline-delimited text chunks streamed to the client."
-          }
-        },
-        "summary": "[Test] Chunked streaming",
-        "tags": [
-          "App"
-        ]
-      }
-    },
-    "/api/test-file-stream": {
-      "get": {
-        "description": "Streams package.json as a downloadable file. For development/testing only.",
-        "operationId": "AppController_testFileStream",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Returns package.json as a file attachment."
-          }
-        },
-        "summary": "[Test] File download stream",
-        "tags": [
-          "App"
-        ]
-      }
-    },
-    "/api/test-file-upload": {
+    "/api/v1/auth/otp/request": {
       "post": {
-        "description": "Accepts an image file upload and stores it. For development/testing only.",
-        "operationId": "AppController_test",
+        "operationId": "AuthController_request",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
-            "multipart/form-data": {
+            "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
-                  "image": {
-                    "type": "string",
-                    "format": "binary",
-                    "description": "Image file to upload"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "File uploaded successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "example": {
-                    "success": true,
-                    "message": "Image uploaded successfully",
-                    "data": {},
-                    "url": "https://cdn.example.com/file.jpg"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "summary": "[Test] File upload",
-        "tags": [
-          "App"
-        ]
-      }
-    },
-    "/api/auth/me": {
-      "get": {
-        "description": "Returns authenticated user profile data from the access token context.",
-        "operationId": "AuthController_me",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "User profile fetched successfully."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get current user profile",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/auth/register/request": {
-      "post": {
-        "description": "Creates a pending registration and sends OTP to the email. Frontend should call /register/verify after receiving OTP.",
-        "operationId": "AuthController_requestRegistration",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "name",
-                  "email",
-                  "password"
-                ],
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "example": "John Doe"
-                  },
                   "email": {
                     "type": "string",
-                    "example": "john.doe@example.com"
-                  },
-                  "phone_number": {
-                    "type": "string",
-                    "example": "+1234567890"
-                  },
-                  "date_of_birth": {
-                    "type": "string",
-                    "example": "1990-01-01"
-                  },
-                  "password": {
-                    "type": "string",
-                    "example": "password123"
-                  },
-                  "type": {
-                    "type": "string",
-                    "example": "user"
-                  },
-                  "avatar": {
-                    "type": "string",
-                    "format": "binary"
+                    "maxLength": 80,
+                    "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
                   }
-                }
+                },
+                "required": [
+                  "email"
+                ]
               }
             }
           }
         },
         "responses": {
-          "200": {
-            "description": "OTP sent successfully."
-          },
-          "400": {
-            "description": "Invalid registration input."
+          "202": {
+            "description": ""
           }
         },
-        "summary": "Step 1: Request registration (send OTP)",
+        "summary": "AUTH-01 Request a sign-in code",
         "tags": [
-          "auth"
+          "Authentication"
         ]
       }
     },
-    "/api/auth/register/verify": {
+    "/api/v1/auth/otp/verify": {
       "post": {
-        "description": "Verifies OTP and creates the account. Frontend should store returned authorization tokens after success.",
-        "operationId": "AuthController_verifyAndRegister",
+        "operationId": "AuthController_verify",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/VerifyOtpDto"
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^\\d{6}$"
+                  }
+                },
+                "required": [
+                  "email",
+                  "code"
+                ]
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Registration completed successfully."
-          },
-          "400": {
-            "description": "Invalid or expired OTP, or registration creation failed."
+            "description": ""
           }
         },
-        "summary": "Step 2: Verify OTP and complete registration",
+        "summary": "AUTH-02 Verify the code and sign in",
         "tags": [
-          "auth"
+          "Authentication"
         ]
       }
     },
-    "/api/auth/login": {
-      "post": {
-        "description": "Authenticates user with email/password and returns access + refresh tokens.",
-        "operationId": "AuthController_login",
+    "/api/v1/auth/session": {
+      "get": {
+        "operationId": "AuthController_session",
         "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LoginDto"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
-            "description": "Login successful."
-          },
-          "401": {
-            "description": "Invalid credentials."
-          }
-        },
-        "summary": "Login user",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/auth/refresh-token": {
-      "post": {
-        "description": "Issues a new access token using an existing valid refresh token.",
-        "operationId": "AuthController_refreshToken",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RefreshTokenDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Token refreshed successfully."
-          },
-          "401": {
-            "description": "Invalid user token context."
+            "description": ""
           }
         },
         "security": [
           {
-            "bearer": []
+            "cookie": []
           }
         ],
-        "summary": "Refresh token",
+        "summary": "AUTH-03 Current session",
         "tags": [
-          "auth"
+          "Authentication"
         ]
       }
     },
-    "/api/auth/logout": {
+    "/api/v1/auth/logout": {
       "post": {
-        "description": "Revokes refresh token for current authenticated user.",
         "operationId": "AuthController_logout",
         "parameters": [],
         "responses": {
-          "200": {
-            "description": "Logged out successfully."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
+          "204": {
+            "description": ""
           }
         },
         "security": [
           {
-            "bearer": []
+            "cookie": []
           }
         ],
-        "summary": "Logout user",
+        "summary": "AUTH-04 Sign out",
         "tags": [
-          "auth"
+          "Authentication"
         ]
       }
     },
-    "/api/auth/update": {
-      "patch": {
-        "description": "Updates profile fields for authenticated user. Avatar should be sent as multipart file.",
-        "operationId": "AuthController_updateUser",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "example": "John Doe"
-                  },
-                  "country": {
-                    "type": "string",
-                    "example": "Bangladesh"
-                  },
-                  "state": {
-                    "type": "string",
-                    "example": "Dhaka"
-                  },
-                  "city": {
-                    "type": "string",
-                    "example": "Dhaka"
-                  },
-                  "zip_code": {
-                    "type": "string",
-                    "example": "123456"
-                  },
-                  "phone_number": {
-                    "type": "string",
-                    "example": "+91 9876543210"
-                  },
-                  "address": {
-                    "type": "string",
-                    "example": "Dhaka, Bangladesh"
-                  },
-                  "gender": {
-                    "type": "string",
-                    "example": "male"
-                  },
-                  "date_of_birth": {
-                    "type": "string",
-                    "example": "2001-11-14"
-                  },
-                  "avatar": {
-                    "type": "string",
-                    "format": "binary"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "User updated successfully."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Update current user profile",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/auth/forgot-password": {
+    "/api/v1/admin/auth/login": {
       "post": {
-        "description": "Sends an OTP/token to email for password reset flow.",
-        "operationId": "AuthController_forgotPassword",
+        "operationId": "AdminAuthController_login",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -399,152 +141,60 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "email"
-                ],
                 "properties": {
                   "email": {
                     "type": "string",
-                    "example": "user@example.com"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Password reset OTP/token sent."
-          },
-          "400": {
-            "description": "Email is missing or invalid."
-          }
-        },
-        "summary": "Forgot password",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/auth/verify-email": {
-      "post": {
-        "description": "Verifies email using OTP/token sent to the user email.",
-        "operationId": "AuthController_verifyEmail",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/VerifyEmailDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Email verified successfully."
-          },
-          "400": {
-            "description": "Email/token missing or invalid."
-          }
-        },
-        "summary": "Verify email",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/auth/resend-verification-email": {
-      "post": {
-        "description": "Resends email verification OTP/token to the provided email.",
-        "operationId": "AuthController_resendVerificationEmail",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "email"
-                ],
-                "properties": {
-                  "email": {
+                    "maxLength": 80,
+                    "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+                  },
+                  "password": {
                     "type": "string",
-                    "example": "user@example.com"
+                    "minLength": 1,
+                    "maxLength": 200
                   }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Verification code resent successfully."
-          },
-          "400": {
-            "description": "Email is missing or invalid."
-          }
-        },
-        "summary": "Resend verification email",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/auth/reset-password": {
-      "post": {
-        "description": "Resets password using email + OTP/token + new password.",
-        "operationId": "AuthController_resetPassword",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
+                },
                 "required": [
                   "email",
-                  "otp",
-                  "new_password"
-                ],
-                "properties": {
-                  "email": {
-                    "type": "string",
-                    "example": "user@example.com"
-                  },
-                  "otp": {
-                    "type": "string",
-                    "example": "123456"
-                  },
-                  "new_password": {
-                    "type": "string",
-                    "example": "NewPassword123!"
-                  }
-                }
+                  "password"
+                ]
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Password reset successful."
-          },
-          "400": {
-            "description": "Invalid payload or token."
+            "description": ""
           }
         },
-        "summary": "Reset password",
+        "summary": "Step 1: password. Returns the next step: totp-setup or totp-verify",
         "tags": [
-          "auth"
+          "Admin sign-in"
         ]
       }
     },
-    "/api/auth/change-password": {
+    "/api/v1/admin/auth/totp/setup": {
       "post": {
-        "description": "Changes password for currently authenticated user.",
-        "operationId": "AuthController_changePassword",
+        "operationId": "AdminAuthController_setup",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "Step 2, first sign-in only: get the authenticator secret",
+        "tags": [
+          "Admin sign-in"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/totp/verify": {
+      "post": {
+        "operationId": "AdminAuthController_verify",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -552,333 +202,230 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "old_password",
-                  "new_password"
-                ],
                 "properties": {
-                  "old_password": {
+                  "code": {
                     "type": "string",
-                    "example": "CurrentPassword123!"
-                  },
-                  "new_password": {
-                    "type": "string",
-                    "example": "NewPassword123!"
+                    "pattern": "^\\d{6}$"
                   }
-                }
+                },
+                "required": [
+                  "code"
+                ]
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Password changed successfully."
-          },
-          "400": {
-            "description": "Missing or invalid password values."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
+            "description": ""
           }
         },
         "security": [
           {
-            "bearer": []
+            "cookie": []
           }
         ],
-        "summary": "Change password",
+        "summary": "Step 3: authenticator code. Completes the sign-in",
         "tags": [
-          "auth"
+          "Admin sign-in"
         ]
       }
     },
-    "/api/auth/google": {
+    "/api/v1/categories": {
       "get": {
-        "description": "Starts Google OAuth redirect flow. Frontend should navigate browser to this URL, not call it via XHR.",
-        "operationId": "AuthController_googleLogin",
+        "operationId": "CatalogController_categories",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Redirects to Google OAuth consent screen."
+            "description": ""
           }
         },
-        "summary": "Google login (web)",
+        "summary": "CAT-01 List categories",
         "tags": [
-          "auth"
+          "Catalog"
         ]
       }
     },
-    "/api/auth/google/redirect": {
+    "/api/v1/categories/{slug}": {
       "get": {
-        "description": "OAuth callback endpoint. Usually called by Google after consent, returns app auth payload.",
-        "operationId": "AuthController_googleAuthRedirect",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Google login completed and auth payload returned."
-          }
-        },
-        "summary": "Google OAuth callback (web)",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/auth/apple": {
-      "get": {
-        "description": "Starts Apple OAuth redirect flow. Frontend should navigate browser to this URL, not call it via XHR.",
-        "operationId": "AuthController_appleAuth",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Redirects to Apple sign-in page."
-          }
-        },
-        "summary": "Apple login (web)",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/auth/apple/redirect": {
-      "get": {
-        "description": "OAuth callback endpoint. Usually called by Apple after consent, returns app auth payload.",
-        "operationId": "AuthController_appleAuthRedirect",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Apple login completed and auth payload returned."
-          }
-        },
-        "summary": "Apple OAuth callback (web)",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/auth/google/mobile": {
-      "post": {
-        "description": "Accepts Google ID token from mobile client (Flutter/Android/iOS) and returns application auth payload.",
-        "operationId": "AuthController_googleMobile",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GoogleMobileDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Mobile Google login successful."
-          },
-          "400": {
-            "description": "Missing or invalid Google token."
-          }
-        },
-        "summary": "Google login (mobile)",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/auth/apple/mobile": {
-      "post": {
-        "description": "Accepts Apple identity token from mobile client (Flutter/iOS) and returns application auth payload.",
-        "operationId": "AuthController_appleMobile",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AppleMobileDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Mobile Apple login successful."
-          },
-          "400": {
-            "description": "Missing or invalid Apple identity token."
-          }
-        },
-        "summary": "Apple login (mobile)",
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/api/notifications": {
-      "get": {
-        "description": "Returns all notifications for the authenticated user in descending order.",
-        "operationId": "NotificationController_getAllNotifications",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Notifications fetched successfully."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get current user notifications",
-        "tags": [
-          "Notification"
-        ]
-      }
-    },
-    "/api/notifications/read-all": {
-      "patch": {
-        "description": "Marks all unread notifications of the authenticated user as read.",
-        "operationId": "NotificationController_markAllAsRead",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "All notifications marked as read (or no unread notifications)."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Mark all notifications as read",
-        "tags": [
-          "Notification"
-        ]
-      }
-    },
-    "/api/notifications/{id}/read": {
-      "patch": {
-        "description": "Marks a specific notification as read for the authenticated user.",
-        "operationId": "NotificationController_markAsRead",
+        "operationId": "CatalogController_category",
         "parameters": [
           {
-            "name": "id",
+            "name": "slug",
             "required": true,
             "in": "path",
-            "description": "Notification unique identifier.",
             "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
               "type": "string"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Notification marked as read successfully."
-          },
-          "400": {
-            "description": "Notification not found or unauthorized access."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
+            "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Mark notification as read",
+        "summary": "CAT-02 One category",
         "tags": [
-          "Notification"
+          "Catalog"
         ]
       }
     },
-    "/api/notifications/{id}/unread": {
-      "patch": {
-        "description": "Marks a specific notification as unread for the authenticated user.",
-        "operationId": "NotificationController_markAsUnread",
+    "/api/v1/products": {
+      "get": {
+        "operationId": "CatalogController_products",
         "parameters": [
           {
-            "name": "id",
+            "name": "slugs",
+            "required": false,
+            "in": "query",
+            "description": "Comma-separated; order is kept",
+            "schema": {}
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "CAT-03 List products",
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/api/v1/products/{slug}": {
+      "get": {
+        "operationId": "CatalogController_product",
+        "parameters": [
+          {
+            "name": "slug",
             "required": true,
             "in": "path",
-            "description": "Notification unique identifier.",
             "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
               "type": "string"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Notification marked as unread successfully."
-          },
-          "400": {
-            "description": "Notification not found or unauthorized access."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
+            "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Mark notification as unread",
+        "summary": "CAT-04 One product",
         "tags": [
-          "Notification"
+          "Catalog"
         ]
       }
     },
-    "/api/notifications/{id}/delete": {
-      "delete": {
-        "description": "Deletes a specific notification belonging to the authenticated user.",
-        "operationId": "NotificationController_deleteNotification",
+    "/api/v1/states": {
+      "get": {
+        "operationId": "CatalogController_states",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "CAT-05 State availability",
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/api/v1/faqs": {
+      "get": {
+        "operationId": "ContentController_faqs",
         "parameters": [
           {
-            "name": "id",
+            "name": "ids",
+            "required": false,
+            "in": "query",
+            "description": "Comma-separated; order is kept",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "CNT-01 FAQs",
+        "tags": [
+          "Content"
+        ]
+      }
+    },
+    "/api/v1/posts": {
+      "get": {
+        "operationId": "ContentController_posts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "CNT-02 Blog posts",
+        "tags": [
+          "Content"
+        ]
+      }
+    },
+    "/api/v1/posts/{slug}": {
+      "get": {
+        "operationId": "ContentController_onePost",
+        "parameters": [
+          {
+            "name": "slug",
             "required": true,
             "in": "path",
-            "description": "Notification unique identifier.",
             "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
               "type": "string"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Notification deleted successfully."
-          },
-          "400": {
-            "description": "Notification not found or unauthorized access."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
+            "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Delete notification",
+        "summary": "CNT-03 One blog post",
         "tags": [
-          "Notification"
+          "Content"
         ]
       }
     },
-    "/api/contact": {
+    "/api/v1/legal/{slug}": {
+      "get": {
+        "operationId": "ContentController_legal",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "CNT-04 Legal page. `body` appears once the approved text is added",
+        "tags": [
+          "Content"
+        ]
+      }
+    },
+    "/api/v1/contact-messages": {
       "post": {
-        "description": "Creates a contact/support request from public application users.",
         "operationId": "ContactController_create",
         "parameters": [],
         "requestBody": {
@@ -886,570 +433,208 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateContactDto"
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "email": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+                  },
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "general",
+                      "treatments",
+                      "account",
+                      "shipping",
+                      "partnership"
+                    ]
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 5000
+                  },
+                  "privacyConfirmed": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  },
+                  "website": {
+                    "description": "Hidden field for spam protection. Leave empty.",
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "name",
+                  "email",
+                  "topic",
+                  "message",
+                  "privacyConfirmed"
+                ]
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Contact request submitted successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": true
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "Submitted successfully"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Validation failed for contact request payload."
+            "description": ""
           }
         },
-        "summary": "Submit contact request",
+        "summary": "CON-01 Send a contact message",
         "tags": [
           "Contact"
         ]
       }
     },
-    "/api/faq": {
+    "/api/v1/booking/topics": {
       "get": {
-        "description": "Returns all FAQ items ordered by configured sort order.",
-        "operationId": "FaqController_findAll",
+        "operationId": "BookingController_topics",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "FAQ list fetched successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": true
-                    },
-                    "data": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "string",
-                            "example": "cm8q1n1f50000kq3g7d9h2zab"
-                          },
-                          "question": {
-                            "type": "string",
-                            "example": "How do I start a free trial?"
-                          },
-                          "answer": {
-                            "type": "string",
-                            "example": "Go to the subscription page and click Start Trial to activate your trial plan."
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
+            "description": ""
           }
         },
-        "summary": "Get all FAQs",
+        "summary": "BKG-01 Call topics",
         "tags": [
-          "Faq"
+          "Booking"
         ]
       }
     },
-    "/api/faq/{id}": {
+    "/api/v1/booking/availability": {
       "get": {
-        "description": "Returns one FAQ item by its unique identifier.",
-        "operationId": "FaqController_findOne",
+        "operationId": "BookingController_availability",
         "parameters": [
           {
-            "name": "id",
+            "name": "timeZone",
             "required": true,
-            "in": "path",
-            "description": "FAQ unique identifier.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "FAQ fetched successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "example": true
-                    },
-                    "data": {
-                      "type": "object",
-                      "properties": {
-                        "id": {
-                          "type": "string",
-                          "example": "cm8q1n1f50000kq3g7d9h2zab"
-                        },
-                        "question": {
-                          "type": "string",
-                          "example": "How do I start a free trial?"
-                        },
-                        "answer": {
-                          "type": "string",
-                          "example": "Go to the subscription page and click Start Trial to activate your trial plan."
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid FAQ id format."
-          }
-        },
-        "summary": "Get FAQ by id",
-        "tags": [
-          "Faq"
-        ]
-      }
-    },
-    "/api/admin/faq": {
-      "post": {
-        "description": "Creates a single FAQ entry.",
-        "operationId": "FaqController_create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateFaqDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "FAQ created successfully."
-          },
-          "400": {
-            "description": "Invalid FAQ payload."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Create FAQ",
-        "tags": [
-          "Admin Faq"
-        ]
-      },
-      "get": {
-        "description": "Returns all FAQ entries.",
-        "operationId": "FaqController_findAll",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "FAQs fetched successfully."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get all FAQs",
-        "tags": [
-          "Admin Faq"
-        ]
-      }
-    },
-    "/api/admin/faq/batch-create": {
-      "post": {
-        "description": "Creates new FAQs and updates existing FAQs in a single request.",
-        "operationId": "FaqController_batchCreate",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BatchCreateFaqDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Batch FAQ operation completed successfully."
-          },
-          "400": {
-            "description": "Invalid batch FAQ payload."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Batch create or update FAQs",
-        "tags": [
-          "Admin Faq"
-        ]
-      }
-    },
-    "/api/admin/faq/{id}": {
-      "get": {
-        "description": "Returns a single FAQ by its id.",
-        "operationId": "FaqController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "FAQ id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "FAQ fetched successfully."
-          },
-          "400": {
-            "description": "Invalid FAQ id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get FAQ by id",
-        "tags": [
-          "Admin Faq"
-        ]
-      },
-      "patch": {
-        "description": "Updates an existing FAQ by id.",
-        "operationId": "FaqController_update",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "FAQ id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateFaqDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "FAQ updated successfully."
-          },
-          "400": {
-            "description": "Invalid FAQ id or payload."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Update FAQ",
-        "tags": [
-          "Admin Faq"
-        ]
-      },
-      "delete": {
-        "description": "Deletes an FAQ by id.",
-        "operationId": "FaqController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "FAQ id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "FAQ deleted successfully."
-          },
-          "400": {
-            "description": "Invalid FAQ id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Delete FAQ",
-        "tags": [
-          "Admin Faq"
-        ]
-      }
-    },
-    "/api/admin/contact": {
-      "post": {
-        "description": "Creates a new contact submission from admin panel.",
-        "operationId": "ContactController_create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateContactDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Contact created successfully."
-          },
-          "400": {
-            "description": "Invalid contact payload."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Create contact",
-        "tags": [
-          "Admin Contact"
-        ]
-      },
-      "get": {
-        "description": "Returns contact submissions with optional search and status filtering.",
-        "operationId": "ContactController_findAll",
-        "parameters": [
-          {
-            "name": "status",
-            "required": false,
             "in": "query",
-            "description": "Filter by status value.",
             "schema": {
-              "example": 1,
-              "type": "number"
+              "example": "America/New_York"
             }
           },
           {
-            "name": "q",
-            "required": false,
+            "name": "date",
+            "required": true,
             "in": "query",
-            "description": "Search text.",
             "schema": {
-              "example": "john"
+              "example": "2027-01-04"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Contacts fetched successfully."
-          },
-          "401": {
-            "description": "Unauthorized request."
+            "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get all contacts",
+        "summary": "BKG-02 Available slots",
         "tags": [
-          "Admin Contact"
+          "Booking"
         ]
       }
     },
-    "/api/admin/contact/{id}": {
-      "get": {
-        "description": "Returns a single contact submission by id.",
-        "operationId": "ContactController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Contact id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Contact fetched successfully."
-          },
-          "400": {
-            "description": "Invalid contact id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get contact by id",
-        "tags": [
-          "Admin Contact"
-        ]
-      },
-      "patch": {
-        "description": "Updates an existing contact submission by id.",
-        "operationId": "ContactController_update",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Contact id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
+    "/api/v1/bookings": {
+      "post": {
+        "operationId": "BookingController_create",
+        "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateContactDto"
+                "type": "object",
+                "properties": {
+                  "topicId": {
+                    "type": "string"
+                  },
+                  "slotStart": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "timeZone": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "contactMethod": {
+                    "type": "string",
+                    "enum": [
+                      "video",
+                      "phone"
+                    ]
+                  },
+                  "firstName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50
+                  },
+                  "email": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30
+                  },
+                  "state": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "consent": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "topicId",
+                  "slotStart",
+                  "timeZone",
+                  "contactMethod",
+                  "firstName",
+                  "lastName",
+                  "email",
+                  "consent"
+                ]
               }
             }
           }
         },
         "responses": {
-          "200": {
-            "description": "Contact updated successfully."
-          },
-          "400": {
-            "description": "Invalid contact id or payload."
-          },
-          "401": {
-            "description": "Unauthorized request."
+          "201": {
+            "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Update contact",
+        "summary": "BKG-03 Create a booking",
         "tags": [
-          "Admin Contact"
-        ]
-      },
-      "delete": {
-        "description": "Deletes a contact submission by id.",
-        "operationId": "ContactController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Contact id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Contact deleted successfully."
-          },
-          "400": {
-            "description": "Invalid contact id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Delete contact",
-        "tags": [
-          "Admin Contact"
+          "Booking"
         ]
       }
     },
-    "/api/admin/website-info": {
+    "/api/v1/files": {
       "post": {
-        "description": "Creates or updates website information and optionally uploads logo/favicon files.",
-        "operationId": "WebsiteInfoController_create",
+        "operationId": "FilesController_upload",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -1457,37 +642,23 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
+                "required": [
+                  "file",
+                  "purpose"
+                ],
                 "properties": {
-                  "name": {
-                    "type": "string",
-                    "example": "My Website"
-                  },
-                  "phone_number": {
-                    "type": "string",
-                    "example": "081234567890"
-                  },
-                  "email": {
-                    "type": "string",
-                    "example": "mywebsite@gmail.com"
-                  },
-                  "address": {
-                    "type": "string",
-                    "example": "Jl. Raya No. 123, Jakarta, Indonesia"
-                  },
-                  "copyright": {
-                    "type": "string",
-                    "example": "© 2026 My Website. All rights reserved."
-                  },
-                  "cancellation_policy": {
-                    "type": "string"
-                  },
-                  "logo": {
+                  "file": {
                     "type": "string",
                     "format": "binary"
                   },
-                  "favicon": {
+                  "purpose": {
                     "type": "string",
-                    "format": "binary"
+                    "enum": [
+                      "intake-id",
+                      "intake-lab",
+                      "document-request",
+                      "message-attachment"
+                    ]
                   }
                 }
               }
@@ -1495,524 +666,161 @@
           }
         },
         "responses": {
-          "200": {
-            "description": "Website info saved successfully."
-          },
-          "400": {
-            "description": "Invalid website info payload."
-          },
-          "401": {
-            "description": "Unauthorized request."
+          "201": {
+            "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Create or update website info",
+        "summary": "FILE-01 Upload a file",
         "tags": [
-          "Admin Website Info"
-        ]
-      },
-      "get": {
-        "description": "Returns current website information settings.",
-        "operationId": "WebsiteInfoController_findAll",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Website info fetched successfully."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get website info",
-        "tags": [
-          "Admin Website Info"
+          "Files"
         ]
       }
     },
-    "/api/admin/payment-transaction": {
-      "get": {
-        "description": "Returns all payment transactions visible to authenticated admin user.",
-        "operationId": "PaymentTransactionController_findAll",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Payment transactions fetched successfully."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get all payment transactions",
-        "tags": [
-          "Admin Payment transaction"
-        ]
-      }
-    },
-    "/api/admin/payment-transaction/{id}": {
-      "get": {
-        "description": "Returns one payment transaction by id.",
-        "operationId": "PaymentTransactionController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Payment transaction id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Payment transaction fetched successfully."
-          },
-          "400": {
-            "description": "Invalid payment transaction id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get payment transaction by id",
-        "tags": [
-          "Admin Payment transaction"
-        ]
-      },
-      "delete": {
-        "description": "Deletes a payment transaction by id.",
-        "operationId": "PaymentTransactionController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Payment transaction id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Payment transaction deleted successfully."
-          },
-          "400": {
-            "description": "Invalid payment transaction id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Delete payment transaction",
-        "tags": [
-          "Admin Payment transaction"
-        ]
-      }
-    },
-    "/api/admin/user": {
+    "/api/v1/me/payment-method/setup": {
       "post": {
-        "description": "Creates a user from admin panel.",
-        "operationId": "UserController_create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateUserAdminDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "User created successfully."
-          },
-          "400": {
-            "description": "Invalid user payload."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Create admin-managed user",
-        "tags": [
-          "Admin User Management"
-        ]
-      },
-      "get": {
-        "description": "Returns users with optional search/type/approval filtering.",
-        "operationId": "UserController_findAll",
-        "parameters": [
-          {
-            "name": "approved",
-            "required": false,
-            "in": "query",
-            "description": "Approval status filter.",
-            "schema": {
-              "example": "1"
-            }
-          },
-          {
-            "name": "type",
-            "required": false,
-            "in": "query",
-            "description": "User type filter.",
-            "schema": {
-              "example": "coach"
-            }
-          },
-          {
-            "name": "q",
-            "required": false,
-            "in": "query",
-            "description": "Search text.",
-            "schema": {
-              "example": "john"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Users fetched successfully."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get all users",
-        "tags": [
-          "Admin User Management"
-        ]
-      }
-    },
-    "/api/admin/user/{id}/approve": {
-      "post": {
-        "description": "Approves a pending user by id.",
-        "operationId": "UserController_approve",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "User id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "User approved successfully."
-          },
-          "400": {
-            "description": "Invalid user id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Approve user",
-        "tags": [
-          "Admin User Management"
-        ]
-      }
-    },
-    "/api/admin/user/{id}/reject": {
-      "post": {
-        "description": "Rejects a pending user by id.",
-        "operationId": "UserController_reject",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "User id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "User rejected successfully."
-          },
-          "400": {
-            "description": "Invalid user id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Reject user",
-        "tags": [
-          "Admin User Management"
-        ]
-      }
-    },
-    "/api/admin/user/{id}": {
-      "get": {
-        "description": "Returns details of one user by id.",
-        "operationId": "UserController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "User id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "User fetched successfully."
-          },
-          "400": {
-            "description": "Invalid user id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get user by id",
-        "tags": [
-          "Admin User Management"
-        ]
-      },
-      "patch": {
-        "description": "Updates an existing user by id.",
-        "operationId": "UserController_update",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "User id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateUserAdminDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "User updated successfully."
-          },
-          "400": {
-            "description": "Invalid user id or payload."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Update user",
-        "tags": [
-          "Admin User Management"
-        ]
-      },
-      "delete": {
-        "description": "Deletes a user by id.",
-        "operationId": "UserController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "User id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "User deleted successfully."
-          },
-          "400": {
-            "description": "Invalid user id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Delete user",
-        "tags": [
-          "Admin User Management"
-        ]
-      }
-    },
-    "/api/admin/notification": {
-      "get": {
-        "description": "Returns notifications for the currently authenticated admin user.",
-        "operationId": "NotificationController_findAll",
+        "description": "Confirm the returned clientSecret with Stripe Elements.",
+        "operationId": "PaymentsController_setup",
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Notifications fetched successfully."
-          },
-          "401": {
-            "description": "Unauthorized request."
+            "description": ""
           }
         },
         "security": [
           {
-            "bearer": []
+            "cookie": []
           }
         ],
-        "summary": "Get all admin notifications",
+        "summary": "Add or replace the card for a plan awaiting payment",
         "tags": [
-          "Admin Notification"
-        ]
-      },
-      "delete": {
-        "description": "Deletes all notifications for current admin user.",
-        "operationId": "NotificationController_removeAll",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "All notifications deleted successfully."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Delete all notifications",
-        "tags": [
-          "Admin Notification"
+          "Payments"
         ]
       }
     },
-    "/api/admin/notification/{id}": {
-      "delete": {
-        "description": "Deletes a notification by id for current admin user.",
-        "operationId": "NotificationController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Notification id.",
-            "schema": {
-              "example": "cm8q1n1f50000kq3g7d9h2zab",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Notification deleted successfully."
-          },
-          "400": {
-            "description": "Invalid notification id."
-          },
-          "401": {
-            "description": "Unauthorized request."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Delete notification",
-        "tags": [
-          "Admin Notification"
-        ]
-      }
-    },
-    "/api/payment/stripe/webhook": {
+    "/api/v1/webhooks/stripe": {
       "post": {
-        "description": "Receives Stripe webhook events. This endpoint is called by Stripe servers and validates `stripe-signature` before processing.",
-        "operationId": "StripeController_handleWebhook",
+        "operationId": "PaymentsController_webhook",
         "parameters": [
           {
             "name": "stripe-signature",
             "required": true,
             "in": "header",
-            "description": "Stripe webhook signature header used for payload verification.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Stripe webhook",
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/v1/webhooks/mdi": {
+      "post": {
+        "operationId": "MdiController_receive",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "MD Integrations webhook",
+        "tags": [
+          "Care platform"
+        ]
+      }
+    },
+    "/api/v1/intake/eligibility": {
+      "post": {
+        "operationId": "IntakeController_eligibility",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "stateCode": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  },
+                  "dateOfBirth": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "stateCode",
+                  "dateOfBirth"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "INT-01 Check eligibility",
+        "tags": [
+          "Intake"
+        ]
+      }
+    },
+    "/api/v1/intake/questionnaire": {
+      "get": {
+        "operationId": "IntakeController_questionnaire",
+        "parameters": [
+          {
+            "name": "product",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "goal",
+            "required": true,
+            "in": "query",
+            "description": "Category slug",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "INT-02 Questionnaire",
+        "tags": [
+          "Intake"
+        ]
+      }
+    },
+    "/api/v1/intake/submissions": {
+      "post": {
+        "description": "When payment.required is true, confirm payment.clientSecret with Stripe Elements. The case goes to a provider once the card is saved.",
+        "operationId": "IntakeController_submit",
+        "parameters": [
+          {
+            "name": "idempotency-key",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "A UUID that makes a retry safe",
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -2024,15 +832,993 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true,
-                "example": {
-                  "id": "evt_1Rv9MrAbCdEfGhI",
-                  "type": "customer.subscription.updated",
-                  "data": {
-                    "object": {
-                      "id": "sub_1Rv8m5AbCdEfGhI",
-                      "customer": "cus_Rb6h7uS2nD4x4B",
-                      "status": "active"
+                "properties": {
+                  "stateCode": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  },
+                  "dateOfBirth": {
+                    "type": "string"
+                  },
+                  "goal": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "questionnaireId": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "questionnaireVersion": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "answers": {
+                    "maxItems": 200,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "questionId": {
+                          "type": "string",
+                          "maxLength": 100
+                        },
+                        "value": {
+                          "nullable": true,
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 5000
+                            },
+                            {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 200
+                              }
+                            }
+                          ]
+                        },
+                        "details": {
+                          "nullable": true,
+                          "type": "string",
+                          "maxLength": 5000
+                        }
+                      },
+                      "required": [
+                        "questionId"
+                      ]
+                    }
+                  },
+                  "health": {
+                    "type": "object",
+                    "properties": {
+                      "heightFt": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "heightIn": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "weight": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "bpSystolic": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "bpDiastolic": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ]
+                      },
+                      "medications": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5000
+                      },
+                      "conditions": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5000
+                      },
+                      "allergies": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5000
+                      },
+                      "pregnant": {
+                        "type": "string",
+                        "enum": [
+                          "yes",
+                          "no"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "heightFt",
+                      "weight",
+                      "medications",
+                      "conditions",
+                      "allergies",
+                      "pregnant"
+                    ]
+                  },
+                  "details": {
+                    "type": "object",
+                    "properties": {
+                      "firstName": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 35
+                      },
+                      "lastName": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 35
+                      },
+                      "email": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+                      },
+                      "gender": {
+                        "type": "string",
+                        "enum": [
+                          "female",
+                          "male",
+                          "prefer-not"
+                        ]
+                      },
+                      "phone": {
+                        "type": "string"
+                      },
+                      "phoneType": {
+                        "type": "string",
+                        "enum": [
+                          "cell",
+                          "home",
+                          "work"
+                        ]
+                      },
+                      "line1": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 35
+                      },
+                      "line2": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 35
+                      },
+                      "city": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 35
+                      },
+                      "zip": {
+                        "type": "string",
+                        "pattern": "^\\d{5}(-\\d{4})?$"
+                      },
+                      "emailOptIn": {
+                        "type": "boolean"
+                      },
+                      "smsOptIn": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "firstName",
+                      "lastName",
+                      "email",
+                      "gender",
+                      "line1",
+                      "city",
+                      "zip",
+                      "emailOptIn",
+                      "smsOptIn"
+                    ]
+                  },
+                  "idFileId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "selection": {
+                    "type": "object",
+                    "properties": {
+                      "productSlug": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "months": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "productSlug"
+                    ]
+                  },
+                  "consents": {
+                    "type": "object",
+                    "properties": {
+                      "telehealth": {
+                        "type": "boolean",
+                        "enum": [
+                          true
+                        ]
+                      },
+                      "terms": {
+                        "type": "boolean",
+                        "enum": [
+                          true
+                        ]
+                      }
+                    },
+                    "required": [
+                      "telehealth",
+                      "terms"
+                    ]
+                  }
+                },
+                "required": [
+                  "stateCode",
+                  "dateOfBirth",
+                  "goal",
+                  "questionnaireId",
+                  "questionnaireVersion",
+                  "answers",
+                  "health",
+                  "details",
+                  "idFileId",
+                  "selection",
+                  "consents"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "INT-03 Submit the intake",
+        "tags": [
+          "Intake"
+        ]
+      }
+    },
+    "/api/v1/me/profile": {
+      "get": {
+        "operationId": "PortalController_profile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ME-01 Profile",
+        "tags": [
+          "Portal",
+          "Profile"
+        ]
+      },
+      "patch": {
+        "description": "A new email stays in pendingEmail until confirmed with POST /me/email/confirm.",
+        "operationId": "PortalController_update",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 35
+                  },
+                  "lastName": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 35
+                  },
+                  "email": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+                  },
+                  "dateOfBirth": {},
+                  "state": {},
+                  "address": {
+                    "type": "object",
+                    "properties": {
+                      "line1": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 35
+                      },
+                      "line2": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 35
+                      },
+                      "city": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 35
+                      },
+                      "zip": {
+                        "type": "string",
+                        "pattern": "^\\d{5}(-\\d{4})?$"
+                      },
+                      "state": {}
+                    },
+                    "required": [
+                      "line1",
+                      "city",
+                      "zip"
+                    ]
+                  }
+                },
+                "required": [
+                  "firstName",
+                  "lastName",
+                  "email",
+                  "address"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ME-02 Update profile",
+        "tags": [
+          "Portal",
+          "Profile"
+        ]
+      }
+    },
+    "/api/v1/me/email/confirm": {
+      "post": {
+        "operationId": "PortalController_confirm",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^\\d{6}$"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "Confirm a new email address with the emailed code",
+        "tags": [
+          "Portal",
+          "Profile"
+        ]
+      }
+    },
+    "/api/v1/me/preferences": {
+      "patch": {
+        "operationId": "PortalController_preferences",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "boolean"
+                  },
+                  "sms": {
+                    "type": "boolean"
+                  },
+                  "reminders": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "email",
+                  "sms",
+                  "reminders"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ME-03 Notification preferences",
+        "tags": [
+          "Portal",
+          "Profile"
+        ]
+      }
+    },
+    "/api/v1/me/subscription": {
+      "get": {
+        "operationId": "PortalController_subscription",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ME-04 Subscription",
+        "tags": [
+          "Portal",
+          "Subscription"
+        ]
+      }
+    },
+    "/api/v1/me/subscription/pause": {
+      "post": {
+        "operationId": "PortalController_pause",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "months": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "enum": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          2
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          3
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "months"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ME-05 Request a pause",
+        "tags": [
+          "Portal",
+          "Subscription"
+        ]
+      }
+    },
+    "/api/v1/me/subscription/cancel": {
+      "post": {
+        "operationId": "PortalController_cancel",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ME-06 Request cancellation",
+        "tags": [
+          "Portal",
+          "Subscription"
+        ]
+      }
+    },
+    "/api/v1/me/case": {
+      "get": {
+        "operationId": "PortalController_case",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "CARE-01 Active case",
+        "tags": [
+          "Portal",
+          "Care"
+        ]
+      }
+    },
+    "/api/v1/me/case/video-link": {
+      "post": {
+        "description": "Ask for a new link each time the patient presses Join. Links expire.",
+        "operationId": "PortalController_video",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "Get a video visit link",
+        "tags": [
+          "Portal",
+          "Care"
+        ]
+      }
+    },
+    "/api/v1/me/prescription": {
+      "get": {
+        "operationId": "PortalController_prescription",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "CARE-02 Active prescription",
+        "tags": [
+          "Portal",
+          "Care"
+        ]
+      }
+    },
+    "/api/v1/me/orders": {
+      "get": {
+        "operationId": "PortalController_orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "CARE-03 Orders",
+        "tags": [
+          "Portal",
+          "Care"
+        ]
+      }
+    },
+    "/api/v1/me/refill-requests": {
+      "post": {
+        "operationId": "PortalController_refill",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "prescriptionId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "weight": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "sideEffects": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "mild",
+                      "significant"
+                    ]
+                  },
+                  "sideEffectDetails": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "adherence": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "most",
+                      "few"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "confirm": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "prescriptionId",
+                  "weight",
+                  "sideEffects",
+                  "adherence",
+                  "confirm"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "CARE-04 Request a refill",
+        "tags": [
+          "Portal",
+          "Care"
+        ]
+      }
+    },
+    "/api/v1/me/documents": {
+      "get": {
+        "operationId": "PortalController_documents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "DOC-01 Documents and open requests",
+        "tags": [
+          "Portal",
+          "Documents"
+        ]
+      }
+    },
+    "/api/v1/me/document-requests/{id}/submissions": {
+      "post": {
+        "operationId": "PortalController_answer",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fileId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "fileId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "DOC-02 Answer a document request",
+        "tags": [
+          "Portal",
+          "Documents"
+        ]
+      }
+    },
+    "/api/v1/me/documents/{id}/download": {
+      "get": {
+        "operationId": "PortalController_download",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "DOC-03 Open or download a document",
+        "tags": [
+          "Portal",
+          "Documents"
+        ]
+      }
+    },
+    "/api/v1/me/threads": {
+      "get": {
+        "operationId": "MessagingController_threads",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "MSG-01 Threads",
+        "tags": [
+          "Messaging"
+        ]
+      },
+      "post": {
+        "operationId": "MessagingController_start",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "inbox": {
+                    "type": "string",
+                    "enum": [
+                      "support"
+                    ]
+                  },
+                  "body": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "fileIds": {
+                    "default": [],
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  }
+                },
+                "required": [
+                  "inbox"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "MSG-02 Start a support conversation",
+        "tags": [
+          "Messaging"
+        ]
+      }
+    },
+    "/api/v1/me/threads/{id}/messages": {
+      "post": {
+        "operationId": "MessagingController_send",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "body": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "fileIds": {
+                    "default": [],
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                     }
                   }
                 }
@@ -2041,975 +1827,695 @@
           }
         },
         "responses": {
-          "200": {
-            "description": "Webhook accepted and processed.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StripeWebhookAckDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid webhook payload or missing/invalid stripe signature."
+          "201": {
+            "description": ""
           }
         },
-        "summary": "Stripe webhook receiver",
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "MSG-03 Send a message",
         "tags": [
-          "payment-stripe"
+          "Messaging"
         ]
       }
     },
-    "/api/subscription/start-trial": {
+    "/api/v1/me/threads/{id}/read": {
       "post": {
-        "description": "Starts a trial subscription for the authenticated user using a plan ID.",
-        "operationId": "SubscriptionController_startTrial",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "planId"
-                ],
-                "properties": {
-                  "planId": {
-                    "type": "string",
-                    "example": "plan_monthly_basic",
-                    "description": "Internal or provider plan identifier."
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Trial subscription started successfully."
-          },
-          "400": {
-            "description": "Invalid plan ID or trial not allowed."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Start trial subscription",
-        "tags": [
-          "subscription"
-        ]
-      }
-    },
-    "/api/subscription/create-product-price": {
-      "post": {
-        "description": "Creates a subscription product and price configuration (typically for admin/internal setup).",
-        "operationId": "SubscriptionController_createProductAndPrice",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateProductAndPriceDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Product and price created successfully."
-          },
-          "400": {
-            "description": "Invalid product/price payload."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Create product and price",
-        "tags": [
-          "subscription"
-        ]
-      }
-    },
-    "/api/subscription/add/cards": {
-      "post": {
-        "description": "Adds/attaches a card to authenticated user payment profile using provider token.",
-        "operationId": "SubscriptionController_addCard",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AddCardDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Card added successfully."
-          },
-          "400": {
-            "description": "Invalid card token or product reference."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Add payment card",
-        "tags": [
-          "subscription"
-        ]
-      }
-    },
-    "/api/subscription/status": {
-      "get": {
-        "description": "Returns active/trial/cancelled status and relevant subscription metadata for authenticated user.",
-        "operationId": "SubscriptionController_getSubscriptionStatus",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Subscription status fetched successfully."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get current user subscription status",
-        "tags": [
-          "subscription"
-        ]
-      }
-    },
-    "/api/subscription/plans": {
-      "get": {
-        "description": "Returns all available subscription plans for purchase/trial.",
-        "operationId": "SubscriptionController_getAllPlans",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Plans fetched successfully."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get all plans",
-        "tags": [
-          "subscription"
-        ]
-      }
-    },
-    "/api/subscription/cancel": {
-      "post": {
-        "description": "Cancels subscription for the authenticated user. Cancellation timing depends on billing settings.",
-        "operationId": "SubscriptionController_cancelSubscription",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Subscription cancelled successfully."
-          },
-          "400": {
-            "description": "No cancellable subscription found."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Cancel current subscription",
-        "tags": [
-          "subscription"
-        ]
-      }
-    },
-    "/api/users/suggest": {
-      "get": {
-        "operationId": "UsersController_suggest",
+        "operationId": "MessagingController_read",
         "parameters": [
           {
-            "name": "q",
+            "name": "id",
             "required": true,
-            "in": "query",
-            "description": "Search query",
+            "in": "path",
             "schema": {
-              "example": "anik",
               "type": "string"
             }
-          },
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
           {
-            "name": "take",
+            "cookie": []
+          }
+        ],
+        "summary": "MSG-04 Mark a thread read",
+        "tags": [
+          "Messaging"
+        ]
+      }
+    },
+    "/api/v1/me/unread-count": {
+      "get": {
+        "operationId": "MessagingController_unread",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "MSG-05 Unread count",
+        "tags": [
+          "Messaging"
+        ]
+      }
+    },
+    "/api/v1/me/messages/{id}": {
+      "delete": {
+        "operationId": "MessagingController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "MSG-06 Delete a message",
+        "tags": [
+          "Messaging"
+        ]
+      }
+    },
+    "/api/v1/me/attachments/{id}/download": {
+      "get": {
+        "operationId": "MessagingController_attachment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "Open a message attachment",
+        "tags": [
+          "Messaging"
+        ]
+      }
+    },
+    "/api/v1/admin/support/conversations": {
+      "get": {
+        "operationId": "SupportController_list",
+        "parameters": [
+          {
+            "name": "pageSize",
             "required": false,
             "in": "query",
-            "description": "Maximum users to return",
-            "schema": {
-              "example": "10"
-            }
+            "schema": {}
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {}
           }
         ],
         "responses": {
           "200": {
-            "description": "User suggestions fetched successfully."
+            "description": ""
           }
         },
         "security": [
           {
-            "bearer": []
+            "cookie": []
           }
         ],
-        "summary": "Suggest users for chat and member picker",
+        "summary": "ADM-05 Support conversations",
         "tags": [
-          "chat-users"
+          "Admin"
         ]
       }
     },
-    "/api/users/{id}/block": {
+    "/api/v1/admin/support/conversations/{id}/messages": {
       "post": {
-        "operationId": "UsersController_block",
+        "operationId": "SupportController_reply",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
-            "description": "Target user id",
             "schema": {
-              "example": "cmmliufke0000v8xs48uyxj6p",
               "type": "string"
             }
           }
         ],
-        "responses": {
-          "200": {
-            "description": "User blocked successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Block a user for DM messaging",
-        "tags": [
-          "chat-users"
-        ]
-      },
-      "delete": {
-        "operationId": "UsersController_unblock",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Target user id",
-            "schema": {
-              "example": "cmmliufke0000v8xs48uyxj6p",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "User unblocked successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Unblock a previously blocked user",
-        "tags": [
-          "chat-users"
-        ]
-      }
-    },
-    "/api/conversations/dm": {
-      "post": {
-        "operationId": "ConversationsController_createDm",
-        "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateDmDto"
+                "type": "object",
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "body"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ADM-06 Reply to a patient",
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/admin/support/conversations/{id}/read": {
+      "post": {
+        "operationId": "SupportController_read",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ADM-07 Mark a conversation read",
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/admin/patients": {
+      "get": {
+        "operationId": "AdminController_patients",
+        "parameters": [
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "idStatus",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "verified",
+                "pending"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "active",
+                "at-risk",
+                "inactive"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ADM-01 Patients",
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/admin/patients/{id}": {
+      "get": {
+        "operationId": "AdminController_patient",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ADM-02 Patient detail",
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/admin/cases": {
+      "get": {
+        "operationId": "AdminController_cases",
+        "parameters": [
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "sync",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "async",
+                "live"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "state",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "created",
+                "assigned",
+                "waiting",
+                "support",
+                "approved",
+                "processing",
+                "completed",
+                "cancelled"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ADM-03 Cases",
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/admin/cases/{id}": {
+      "get": {
+        "operationId": "AdminController_case",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ADM-04 Case detail",
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/admin/cases/{id}/resend": {
+      "post": {
+        "operationId": "AdminController_resend",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "Send a refused case to the care platform again",
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/admin/subscription-requests": {
+      "get": {
+        "operationId": "AdminController_requests",
+        "parameters": [
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "requested",
+                "done",
+                "rejected"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "Pause and cancellation requests",
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/admin/subscription-requests/{id}/resolve": {
+      "post": {
+        "operationId": "AdminController_resolve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "done",
+                      "rejected"
+                    ]
+                  }
+                },
+                "required": [
+                  "outcome"
+                ]
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "DM conversation created or existing conversation returned."
+            "description": ""
           }
         },
         "security": [
           {
-            "bearer": []
+            "cookie": []
           }
         ],
-        "summary": "Create or return a DM conversation",
+        "summary": "Close a pause or cancellation request",
         "tags": [
-          "chat-conversations"
+          "Admin"
         ]
       }
     },
-    "/api/conversations/group": {
-      "post": {
-        "operationId": "ConversationsController_createGroup",
+    "/api/v1/admin/settings/notifications": {
+      "get": {
+        "operationId": "AdminController_notifications",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ADM-08 Read notification settings",
+        "tags": [
+          "Admin"
+        ]
+      },
+      "put": {
+        "operationId": "AdminController_saveNotifications",
         "parameters": [],
         "requestBody": {
           "required": true,
           "content": {
-            "multipart/form-data": {
+            "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
-                  "title": {
-                    "type": "string",
-                    "example": "Product Team"
+                  "emailPatientOnMessage": {
+                    "type": "boolean"
                   },
-                  "memberIds": {
-                    "oneOf": [
+                  "emailSupportOnInternal": {
+                    "type": "boolean"
+                  },
+                  "smsPatients": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "emailPatientOnMessage",
+                  "emailSupportOnInternal",
+                  "smsPatients"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ADM-09 Save notification settings",
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/v1/admin/settings/support-emails": {
+      "get": {
+        "operationId": "AdminController_emails",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "summary": "ADM-10 Read support emails",
+        "tags": [
+          "Admin"
+        ]
+      },
+      "put": {
+        "operationId": "AdminController_saveEmails",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerSupport": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+                  },
+                  "operationsSupport": {
+                    "anyOf": [
                       {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "example": [
-                          "cmmlhoxaa0000v83s6kxio16b",
-                          "cmmliufke0000v8xs48uyxj6p"
+                        "type": "string",
+                        "enum": [
+                          ""
                         ]
                       },
                       {
                         "type": "string",
-                        "example": "cmmlhoxaa0000v83s6kxio16b,cmmliufke0000v8xs48uyxj6p"
-                      },
-                      {
-                        "type": "string",
-                        "example": "[\"cmmlhoxaa0000v83s6kxio16b\",\"cmmliufke0000v8xs48uyxj6p\"]"
-                      }
-                    ],
-                    "description": "Member ids as an array, a comma-separated string, or a JSON array string in multipart form-data."
-                  },
-                  "avatar": {
-                    "type": "string",
-                    "format": "binary"
-                  }
-                },
-                "required": [
-                  "title",
-                  "memberIds"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Group conversation created successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Create a group conversation",
-        "tags": [
-          "chat-conversations"
-        ]
-      }
-    },
-    "/api/conversations/group-conversations": {
-      "get": {
-        "operationId": "ConversationsController_listGroupConversations",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Group conversations fetched successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "List group conversations for current user",
-        "tags": [
-          "chat-conversations"
-        ]
-      }
-    },
-    "/api/conversations": {
-      "get": {
-        "operationId": "ConversationsController_listMine",
-        "parameters": [
-          {
-            "name": "skip",
-            "required": false,
-            "in": "query",
-            "description": "Records to skip",
-            "schema": {
-              "example": "0"
-            }
-          },
-          {
-            "name": "take",
-            "required": false,
-            "in": "query",
-            "description": "Page size",
-            "schema": {
-              "example": "20"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Conversations fetched successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "List my conversations",
-        "tags": [
-          "chat-conversations"
-        ]
-      }
-    },
-    "/api/conversations/{id}/unread": {
-      "get": {
-        "operationId": "ConversationsController_unread",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Unread count fetched successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get unread count for a conversation",
-        "tags": [
-          "chat-conversations"
-        ]
-      }
-    },
-    "/api/conversations/{id}/read": {
-      "patch": {
-        "operationId": "ConversationsController_markRead",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "at": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-03-11T04:50:24.905Z"
-                  },
-                  "messageCreatedAt": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-03-11T04:50:24.905Z"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Conversation read marker updated."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Mark conversation as read",
-        "tags": [
-          "chat-conversations"
-        ]
-      }
-    },
-    "/api/conversations/{id}/members": {
-      "post": {
-        "operationId": "ConversationsController_addMembers",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "memberIds": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "example": [
-                      "cmmlhoxaa0000v83s6kxio16b",
-                      "cmmliufke0000v8xs48uyxj6p"
-                    ]
-                  }
-                },
-                "required": [
-                  "memberIds"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Members added successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Add members to a group conversation (admin only)",
-        "tags": [
-          "chat-conversations"
-        ]
-      },
-      "get": {
-        "operationId": "ConversationsController_getMembers",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Group members fetched successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get group members",
-        "tags": [
-          "chat-conversations"
-        ]
-      }
-    },
-    "/api/conversations/{id}/members/{userId}/role": {
-      "patch": {
-        "operationId": "ConversationsController_setRole",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          },
-          {
-            "name": "userId",
-            "required": true,
-            "in": "path",
-            "description": "Target user id",
-            "schema": {
-              "example": "cmmliufke0000v8xs48uyxj6p",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "role": {
-                    "type": "string",
-                    "enum": [
-                      "MEMBER",
-                      "ADMIN"
-                    ],
-                    "example": "ADMIN"
-                  }
-                },
-                "required": [
-                  "role"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Member role updated successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Set role for a group member (admin only)",
-        "tags": [
-          "chat-conversations"
-        ]
-      }
-    },
-    "/api/conversations/{id}/members/{userId}/remove": {
-      "post": {
-        "operationId": "ConversationsController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          },
-          {
-            "name": "userId",
-            "required": true,
-            "in": "path",
-            "description": "Target user id",
-            "schema": {
-              "example": "cmmliufke0000v8xs48uyxj6p",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Member removed successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Remove member from group (admin only)",
-        "tags": [
-          "chat-conversations"
-        ]
-      }
-    },
-    "/api/conversations/{id}/clear": {
-      "patch": {
-        "operationId": "ConversationsController_clearForMe",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "upTo": {
-                    "type": "string",
-                    "format": "date-time",
-                    "example": "2026-03-11T07:17:31.311Z"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Conversation cleared for current user."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Clear conversation history for current user only",
-        "tags": [
-          "chat-conversations"
-        ]
-      }
-    },
-    "/api/conversations/{id}/messages": {
-      "get": {
-        "operationId": "MessagesController_list",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          },
-          {
-            "name": "cursor",
-            "required": false,
-            "in": "query",
-            "description": "Cursor message id",
-            "schema": {
-              "example": "cmmlpi7n2000bv8zocsggy7ze",
-              "type": "string"
-            }
-          },
-          {
-            "name": "take",
-            "required": false,
-            "in": "query",
-            "description": "Page size",
-            "schema": {
-              "minimum": 1,
-              "maximum": 500,
-              "default": 20,
-              "example": 20,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Messages fetched successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "List messages in a conversation (cursor pagination)",
-        "tags": [
-          "chat-messages"
-        ]
-      }
-    },
-    "/api/messages/search": {
-      "get": {
-        "operationId": "MessagesController_search",
-        "parameters": [
-          {
-            "name": "q",
-            "required": true,
-            "in": "query",
-            "description": "Search keyword",
-            "schema": {
-              "maxLength": 200,
-              "example": "project update",
-              "type": "string"
-            }
-          },
-          {
-            "name": "conversationId",
-            "required": false,
-            "in": "query",
-            "description": "Limit results to one conversation",
-            "schema": {
-              "example": "cmmn2apd30005v86czackjfox",
-              "type": "string"
-            }
-          },
-          {
-            "name": "skip",
-            "required": false,
-            "in": "query",
-            "description": "Number of records to skip",
-            "schema": {
-              "minimum": 0,
-              "default": 0,
-              "type": "number"
-            }
-          },
-          {
-            "name": "take",
-            "required": false,
-            "in": "query",
-            "description": "Maximum records to return",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Search results fetched successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Search messages by keyword",
-        "tags": [
-          "chat-messages"
-        ]
-      }
-    },
-    "/api/conversations/{id}/messages/upload": {
-      "post": {
-        "description": "Production flow: use this endpoint for media/file messages in a conversation. For pure realtime text-only messages, use websocket event \"message:send\" on namespace \"/ws\". This endpoint creates and stores the message in DB and now also emits realtime \"message:new\" to the conversation room.",
-        "operationId": "MessagesController_uploadAndSend",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "media": {
-                    "type": "string",
-                    "format": "binary"
-                  },
-                  "kind": {
-                    "type": "string",
-                    "enum": [
-                      "IMAGE",
-                      "VIDEO",
-                      "FILE",
-                      "AUDIO"
-                    ],
-                    "example": "FILE"
-                  },
-                  "content": {
-                    "oneOf": [
-                      {
-                        "type": "string",
-                        "example": "{\"text\":\"caption\",\"fileName\":\"doc.pdf\",\"mime\":\"application/pdf\"}"
-                      },
-                      {
-                        "type": "object",
-                        "additionalProperties": true
+                        "maxLength": 80,
+                        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
                       }
                     ]
                   },
-                  "media_Url": {
-                    "type": "string",
-                    "description": "Optional pre-uploaded media URL. If media file is provided, uploaded file URL is used.",
-                    "example": "https://cdn.example.com/file.pdf"
+                  "escalationSupport": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 80,
+                        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+                      }
+                    ]
                   }
                 },
                 "required": [
-                  "media"
+                  "customerSupport",
+                  "operationsSupport",
+                  "escalationSupport"
                 ]
               }
             }
@@ -3017,838 +2523,37 @@
         },
         "responses": {
           "200": {
-            "description": "Message uploaded and stored successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "example": {
-                    "id": "cmn123abc456",
-                    "kind": "FILE",
-                    "content": {
-                      "text": "Proposal attached",
-                      "fileName": "proposal.pdf"
-                    },
-                    "createdAt": "2026-03-12T12:00:00.000Z",
-                    "senderId": "cmmmysivw0000v8fgdk4animh",
-                    "conversationId": "cmmlk8qn20002v8xsglb2csrh",
-                    "media_Url": "http://localhost:9000/sazed/attachment/abc_proposal.pdf"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid payload, invalid content JSON, missing required fields, or unsupported media type."
-          },
-          "401": {
-            "description": "Unauthorized token or user not authenticated."
+            "description": ""
           }
         },
         "security": [
           {
-            "bearer": []
+            "cookie": []
           }
         ],
-        "summary": "Upload media and send message",
+        "summary": "ADM-11 Save support emails",
         "tags": [
-          "chat-messages"
-        ]
-      }
-    },
-    "/api/messages/{messageId}": {
-      "delete": {
-        "operationId": "MessagesController_remove",
-        "parameters": [
-          {
-            "name": "messageId",
-            "required": true,
-            "in": "path",
-            "description": "Message id",
-            "schema": {
-              "example": "cmmlpi7n2000bv8zocsggy7ze",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Message deleted successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Delete a message for current user permissions scope",
-        "tags": [
-          "chat-messages"
-        ]
-      }
-    },
-    "/api/conversations/{id}/media": {
-      "get": {
-        "operationId": "MessagesController_listMedia",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          },
-          {
-            "name": "cursor",
-            "required": false,
-            "in": "query",
-            "description": "Cursor message id",
-            "schema": {
-              "example": "cmmlpi7n2000bv8zocsggy7ze",
-              "type": "string"
-            }
-          },
-          {
-            "name": "take",
-            "required": false,
-            "in": "query",
-            "description": "Page size",
-            "schema": {
-              "minimum": 1,
-              "maximum": 500,
-              "default": 20,
-              "example": 20,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Media messages fetched successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "List image/video/audio messages in a conversation",
-        "tags": [
-          "chat-messages"
-        ]
-      }
-    },
-    "/api/conversations/{id}/files": {
-      "get": {
-        "operationId": "MessagesController_listFiles",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          },
-          {
-            "name": "cursor",
-            "required": false,
-            "in": "query",
-            "description": "Cursor message id",
-            "schema": {
-              "example": "cmmlpi7n2000bv8zocsggy7ze",
-              "type": "string"
-            }
-          },
-          {
-            "name": "take",
-            "required": false,
-            "in": "query",
-            "description": "Page size",
-            "schema": {
-              "minimum": 1,
-              "maximum": 500,
-              "default": 20,
-              "example": 20,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "File messages fetched successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "List file messages in a conversation",
-        "tags": [
-          "chat-messages"
-        ]
-      }
-    },
-    "/api/rtc/conversations/{id}/start": {
-      "post": {
-        "operationId": "RtcController_startCall",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "kind": {
-                    "type": "string",
-                    "enum": [
-                      "AUDIO",
-                      "VIDEO"
-                    ],
-                    "example": "VIDEO"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Call started successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Start call for a conversation",
-        "tags": [
-          "chat-rtc"
-        ]
-      }
-    },
-    "/api/rtc/conversations/{id}/join": {
-      "post": {
-        "operationId": "RtcController_joinCall",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Joined call successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Join active call in a conversation",
-        "tags": [
-          "chat-rtc"
-        ]
-      }
-    },
-    "/api/rtc/conversations/{id}/leave": {
-      "post": {
-        "operationId": "RtcController_leaveCall",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Left call successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Leave active call",
-        "tags": [
-          "chat-rtc"
-        ]
-      }
-    },
-    "/api/rtc/conversations/{id}/end": {
-      "post": {
-        "operationId": "RtcController_endCall",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Call ended successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "End active call for a conversation",
-        "tags": [
-          "chat-rtc"
-        ]
-      }
-    },
-    "/api/rtc/conversations/{id}/token": {
-      "post": {
-        "operationId": "RtcController_issueConversationToken",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Conversation id",
-            "schema": {
-              "example": "cmmlk8qn20002v8xsglb2csrh",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Call token issued successfully."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Issue LiveKit token for current user in conversation",
-        "tags": [
-          "chat-rtc"
-        ]
-      }
-    },
-    "/api/rtc/health": {
-      "get": {
-        "operationId": "RtcController_health",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "RTC health status."
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "RTC service health check",
-        "tags": [
-          "chat-rtc"
+          "Admin"
         ]
       }
     }
   },
   "info": {
-    "title": "Write Xray Reports API",
-    "description": "Write Xray Reports API documentation | Company: Sazed Creation's | Maintainer: Sazedul Islam | Contact: sazedulislam1237@gmail.com",
-    "version": "0.0.1",
+    "title": "ClinicsRx API",
+    "description": "Success: { data, meta? }. Errors: { error: { code, message, fields? } }. Signed-in requests that change data also need the X-CSRF-Token header (from GET /auth/session or the crx_csrf cookie). Example responses are in docs/API_SPECIFICATION.md.",
+    "version": "1.0",
     "contact": {}
   },
-  "tags": [
-    {
-      "name": "Write Xray Reports",
-      "description": ""
-    }
-  ],
+  "tags": [],
   "servers": [],
   "components": {
     "securitySchemes": {
-      "user_token": {
-        "scheme": "bearer",
-        "bearerFormat": "JWT",
-        "type": "http"
-      },
-      "admin_token": {
-        "scheme": "bearer",
-        "bearerFormat": "JWT",
-        "type": "http"
+      "cookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "crx_session"
       }
     },
-    "schemas": {
-      "VerifyOtpDto": {
-        "type": "object",
-        "properties": {
-          "otp": {
-            "type": "string",
-            "description": "The OTP code to verify",
-            "example": "1234"
-          },
-          "email": {
-            "type": "string",
-            "description": "The user email",
-            "example": "john.doe@example.com"
-          }
-        },
-        "required": [
-          "otp",
-          "email"
-        ]
-      },
-      "LoginDto": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string",
-            "description": "The email of the user",
-            "example": "john.doe@example.com"
-          },
-          "password": {
-            "type": "string",
-            "description": "The password of the user",
-            "example": "password123"
-          }
-        },
-        "required": [
-          "email",
-          "password"
-        ]
-      },
-      "RefreshTokenDto": {
-        "type": "object",
-        "properties": {
-          "refresh_token": {
-            "type": "string",
-            "description": "The refresh token issued during login",
-            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
-          }
-        },
-        "required": [
-          "refresh_token"
-        ]
-      },
-      "VerifyEmailDto": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
-          },
-          "otp": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "email",
-          "otp"
-        ]
-      },
-      "GoogleMobileDto": {
-        "type": "object",
-        "properties": {
-          "idToken": {
-            "type": "string",
-            "description": "Google ID token from Flutter (GoogleSignInAuthentication.idToken)"
-          }
-        },
-        "required": [
-          "idToken"
-        ]
-      },
-      "AppleMobileDto": {
-        "type": "object",
-        "properties": {
-          "identityToken": {
-            "type": "string",
-            "description": "Apple identity token (JWT) from Flutter sign_in_with_apple credential.identityToken"
-          },
-          "email": {
-            "type": "string",
-            "description": "Apple email (may be present only on first login)"
-          },
-          "firstName": {
-            "type": "string"
-          },
-          "lastName": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "identityToken"
-        ]
-      },
-      "CreateContactDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Name of the contact sender",
-            "example": "John Doe"
-          },
-          "email": {
-            "type": "string",
-            "description": "Email address of the contact sender",
-            "example": "john.doe@example.com"
-          },
-          "phone_number": {
-            "type": "string",
-            "description": "Phone number of the contact sender",
-            "example": "+1234567890"
-          },
-          "message": {
-            "type": "string",
-            "description": "Message from the contact sender",
-            "example": "Hello, I have a question about your product."
-          }
-        },
-        "required": [
-          "name",
-          "email",
-          "message"
-        ]
-      },
-      "CreateFaqDto": {
-        "type": "object",
-        "properties": {
-          "question": {
-            "type": "string",
-            "description": "FAQ question",
-            "example": "What is the price of the hotel?"
-          },
-          "answer": {
-            "type": "string",
-            "description": "FAQ answer",
-            "example": "The price of the hotel is 10000 BDT per night."
-          },
-          "sort_order": {
-            "type": "number",
-            "description": "Sort order",
-            "example": 1
-          }
-        },
-        "required": [
-          "question",
-          "answer"
-        ]
-      },
-      "BatchCreateFaqDto": {
-        "type": "object",
-        "properties": {
-          "faqs": {
-            "description": "Faq data array",
-            "example": [
-              {
-                "question": "What is the price of the hotel?",
-                "answer": "The price of the hotel is 10000 BDT per night.",
-                "sort_order": 1
-              }
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "faqs"
-        ]
-      },
-      "UpdateFaqDto": {
-        "type": "object",
-        "properties": {
-          "question": {
-            "type": "string",
-            "description": "FAQ question",
-            "example": "What is the price of the hotel?"
-          },
-          "answer": {
-            "type": "string",
-            "description": "FAQ answer",
-            "example": "The price of the hotel is 10000 BDT per night."
-          },
-          "sort_order": {
-            "type": "number",
-            "description": "Sort order",
-            "example": 1
-          }
-        }
-      },
-      "UpdateContactDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Name of the contact sender",
-            "example": "John Doe"
-          },
-          "email": {
-            "type": "string",
-            "description": "Email address of the contact sender",
-            "example": "john.doe@example.com"
-          },
-          "phone_number": {
-            "type": "string",
-            "description": "Phone number of the contact sender",
-            "example": "+1234567890"
-          },
-          "message": {
-            "type": "string",
-            "description": "Message from the contact sender",
-            "example": "Hello, I have a question about your product."
-          }
-        }
-      },
-      "CreateUserAdminDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "The name of the user",
-            "example": "John Doe"
-          },
-          "email": {
-            "type": "string",
-            "description": "The email of the user",
-            "example": "john.doe@example.com"
-          },
-          "password": {
-            "type": "string",
-            "description": "The password of the user",
-            "example": "password"
-          },
-          "type": {
-            "type": "string",
-            "description": "The type of the user",
-            "example": "user"
-          },
-          "avatar": {
-            "type": "string",
-            "description": "The avatar of the user",
-            "example": "avatar.png"
-          },
-          "date_of_birth": {
-            "type": "string",
-            "description": "The date of birth of the user",
-            "example": "1990-01-01"
-          },
-          "gender": {
-            "type": "string",
-            "description": "The gender of the user",
-            "example": "male"
-          },
-          "address": {
-            "type": "string",
-            "description": "The location of the user",
-            "example": "New York, USA"
-          }
-        },
-        "required": [
-          "name",
-          "email",
-          "password"
-        ]
-      },
-      "UpdateUserAdminDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "The name of the user",
-            "example": "John Doe"
-          },
-          "email": {
-            "type": "string",
-            "description": "The email of the user",
-            "example": "john.doe@example.com"
-          },
-          "password": {
-            "type": "string",
-            "description": "The password of the user",
-            "example": "password"
-          },
-          "type": {
-            "type": "string",
-            "description": "The type of the user",
-            "example": "user"
-          },
-          "avatar": {
-            "type": "string",
-            "description": "The avatar of the user",
-            "example": "avatar.png"
-          },
-          "date_of_birth": {
-            "type": "string",
-            "description": "The date of birth of the user",
-            "example": "1990-01-01"
-          },
-          "gender": {
-            "type": "string",
-            "description": "The gender of the user",
-            "example": "male"
-          },
-          "address": {
-            "type": "string",
-            "description": "The location of the user",
-            "example": "New York, USA"
-          }
-        }
-      },
-      "StripeWebhookAckDto": {
-        "type": "object",
-        "properties": {
-          "received": {
-            "type": "boolean",
-            "description": "Indicates whether webhook was accepted and processed.",
-            "example": true
-          },
-          "eventType": {
-            "type": "string",
-            "description": "Stripe event type processed by backend.",
-            "example": "customer.subscription.updated"
-          }
-        },
-        "required": [
-          "received"
-        ]
-      },
-      "CreateProductAndPriceDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Display name of the subscription product.",
-            "example": "Pro Coaching Plan"
-          },
-          "price": {
-            "type": "number",
-            "description": "Price amount in major currency unit.",
-            "example": 49.99
-          },
-          "currency": {
-            "type": "string",
-            "description": "ISO currency code.",
-            "example": "usd",
-            "default": "usd"
-          },
-          "interval": {
-            "type": "string",
-            "description": "Billing interval for recurring subscription.",
-            "enum": [
-              "month",
-              "year"
-            ],
-            "example": "month"
-          },
-          "interval_count": {
-            "type": "number",
-            "description": "Number of intervals between billings.",
-            "example": 1,
-            "default": 1
-          },
-          "product_description": {
-            "type": "string",
-            "description": "Optional product description shown in billing UI.",
-            "example": "Access to all coaching sessions and premium content."
-          },
-          "price_description": {
-            "type": "string",
-            "description": "Optional price description shown in billing UI.",
-            "example": "Billed monthly. Cancel anytime."
-          },
-          "trialDays": {
-            "type": "number",
-            "description": "Trial duration in days.",
-            "example": 14
-          },
-          "type": {
-            "type": "string",
-            "description": "Internal subscription plan type.",
-            "enum": [
-              "FREE",
-              "TRIALING",
-              "BASIC",
-              "PREMIUM"
-            ],
-            "example": "FREE"
-          }
-        },
-        "required": [
-          "name",
-          "price"
-        ]
-      },
-      "AddCardDto": {
-        "type": "object",
-        "properties": {
-          "token": {
-            "type": "string",
-            "description": "Single-use payment token from payment provider/SDK.",
-            "example": "tok_visa"
-          },
-          "productId": {
-            "type": "string",
-            "description": "Product or price identifier used to attach the card in billing flow.",
-            "example": "prod_Ra9XfS8Yk2"
-          }
-        },
-        "required": [
-          "token",
-          "productId"
-        ]
-      },
-      "CreateDmDto": {
-        "type": "object",
-        "properties": {
-          "otherUserId": {
-            "type": "string",
-            "description": "Target user id for direct message creation",
-            "example": "cmmlhoxaa0000v83s6kxio16b"
-          }
-        },
-        "required": [
-          "otherUserId"
-        ]
-      }
-    }
+    "schemas": {}
   }
 }

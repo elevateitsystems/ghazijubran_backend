@@ -1,101 +1,40 @@
-// external imports
-import { MiddlewareConsumer, Module } from '@nestjs/common';
-// import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
-// import { APP_GUARD } from '@nestjs/core';
-import { ConfigModule } from '@nestjs/config';
-import { BullModule } from '@nestjs/bullmq';
-import { RedisModule } from '@nestjs-modules/ioredis';
-
-// internal imports
-import appConfig from './config/app.config';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { LoggerMiddleware } from './common/middleware/logger.middleware';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { AccessGuard } from './common/access';
+import { ApiExceptionFilter, DataInterceptor, RequestLogMiddleware } from './common/http';
+import { CommonModule } from './common/settings';
+import { JobsModule } from './jobs/jobs';
+import { MailModule } from './mail/mail';
+import { AdminModule } from './modules/admin/admin';
 import { AuthModule } from './modules/auth/auth.module';
-import { PrismaModule } from './prisma/prisma.module';
-// import { ThrottlerBehindProxyGuard } from './common/guard/throttler-behind-proxy.guard';
-import { AbilityModule } from './ability/ability.module';
-import { MailModule } from './mail/mail.module';
-import { ApplicationModule } from './modules/application/application.module';
-import { AdminModule } from './modules/admin/admin.module';
-import { PaymentModule } from './modules/payment/payment.module';
-import { SubscriptionModule } from './modules/subscription/subscription.module';
-import { NotificationModule } from './modules/application/notification/notification.module';
-import { ChatModule } from './modules/chat/chat.module';
+import { BookingModule } from './modules/booking/booking';
+import { CatalogModule } from './modules/catalog/catalog';
+import { ContactModule } from './modules/contact/contact';
+import { ContentModule } from './modules/content/content';
+import { FilesModule } from './modules/files/files';
+import { HealthModule } from './modules/health/health';
+import { IntakeModule } from './modules/intake/intake.module';
+import { MdiModule } from './modules/mdi/mdi.module';
+import { MessagingModule } from './modules/messaging/messaging';
+import { PaymentsModule } from './modules/payments/payments.module';
+import { PortalModule } from './modules/portal/portal.module';
+import { PrismaModule } from './prisma/prisma.service';
+import { StorageModule } from './storage/storage';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-      load: [appConfig],
-    }),
-    BullModule.forRoot({
-      connection: {
-        host: appConfig().redis.host,
-        password: appConfig().redis.password,
-        port: +appConfig().redis.port,
-      },
-      // redis: {
-      //   host: appConfig().redis.host,
-      //   password: appConfig().redis.password,
-      //   port: +appConfig().redis.port,
-      // },
-    }),
-    RedisModule.forRoot({
-      type: 'single',
-      options: {
-        host: appConfig().redis.host,
-        password: appConfig().redis.password,
-        port: +appConfig().redis.port,
-      },
-    }),
-
-    // disabling throttling for dev
-    // ThrottlerModule.forRoot([
-    //   {
-    //     name: 'short',
-    //     ttl: 1000,
-    //     limit: 3,
-    //   },
-    //   {
-    //     name: 'medium',
-    //     ttl: 10000,
-    //     limit: 20,
-    //   },
-    //   {
-    //     name: 'long',
-    //     ttl: 60000,
-    //     limit: 100,
-    //   },
-    // ]),
-    // General modules
-    PrismaModule,
-    AuthModule,
-    AbilityModule,
-    MailModule,
-    ApplicationModule,
-    AdminModule,
-    PaymentModule,
-    SubscriptionModule,
-    NotificationModule,
-    ChatModule,
+    PrismaModule, JobsModule, MailModule, StorageModule, CommonModule,
+    HealthModule, AuthModule, CatalogModule, ContentModule, ContactModule, BookingModule,
+    FilesModule, PaymentsModule, MdiModule, IntakeModule, PortalModule, MessagingModule, AdminModule,
   ],
-  controllers: [AppController],
   providers: [
-    // disabling throttling for dev
-    // {
-    //   provide: APP_GUARD,
-    //   useClass: ThrottlerGuard,
-    // },
-    // disbling throttling for dev {
-    //   provide: APP_GUARD,
-    //   useClass: ThrottlerBehindProxyGuard,
-    // },
-    AppService,
+    { provide: APP_GUARD, useClass: AccessGuard },
+    { provide: APP_INTERCEPTOR, useClass: DataInterceptor },
+    { provide: APP_FILTER, useClass: ApiExceptionFilter },
   ],
 })
-export class AppModule {
+export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(LoggerMiddleware).forRoutes('*');
+    consumer.apply(RequestLogMiddleware).forRoutes('{*path}');
   }
 }

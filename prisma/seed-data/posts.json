@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "how-online-provider-review-works",
+    "title": "How online provider review works, step by step",
+    "excerpt": "What happens after you submit your intake, who reviews it, and when a provider might ask for more information.",
+    "category": "Getting started",
+    "readMinutes": 5,
+    "publishedAt": "2026-12-10",
+    "image": "/images/why-delivery.jpg",
+    "body": [
+      {
+        "paragraphs": [
+          "Starting care online should feel as clear as visiting a clinic in person. Here's what happens from the moment you submit your health story."
+        ]
+      },
+      {
+        "heading": "1. You share your health story",
+        "paragraphs": [
+          "A short online intake covers your health history, current medications and what you want to change. It takes about five minutes."
+        ]
+      },
+      {
+        "heading": "2. A licensed provider reviews it",
+        "paragraphs": [
+          "A U.S.-licensed provider reviews your answers and decides whether treatment is safe and appropriate. They may message you for more information, request labs, or ask for a short video visit."
+        ]
+      },
+      {
+        "heading": "3. You stay in touch with your care team",
+        "paragraphs": [
+          "Every step shows up in your Patient Portal, where you can message your clinician and our support team securely."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "understanding-compounded-medications",
+    "title": "Understanding compounded medications",
+    "excerpt": "What compounding means, how state-licensed pharmacies are involved, and what “not FDA-approved” really means for you.",
+    "category": "Treatments",
+    "readMinutes": 6,
+    "publishedAt": "2026-11-28",
+    "image": "/images/cat-weight.jpg",
+    "body": [
+      {
+        "paragraphs": [
+          "Compounded medications are prepared by licensed pharmacies for individual patients based on a provider's prescription.",
+          "Compounded medications are not FDA-approved and have not been reviewed by the FDA for safety, effectiveness, or quality. Your provider will explain the options and whether one is appropriate for you."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "what-bmi-can-and-cant-tell-you",
+    "title": "What BMI can — and can't — tell you",
+    "excerpt": "BMI is a useful screening estimate, but it doesn't determine eligibility for treatment on its own.",
+    "category": "Weight management",
+    "readMinutes": 4,
+    "publishedAt": "2026-11-14",
+    "image": "/images/hero-home.jpg",
+    "body": [
+      {
+        "paragraphs": [
+          "Body mass index (BMI) compares your weight to your height. It's a quick screening estimate, not a diagnosis.",
+          "A licensed provider looks at your full health history — not just BMI — before recommending any treatment."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "messaging-your-care-team",
+    "title": "Getting the most from messaging your care team",
+    "excerpt": "Tips for sharing dose updates, side effects and questions with your clinician through the Patient Portal.",
+    "category": "Patient experience",
+    "readMinutes": 3,
+    "publishedAt": "2026-10-30",
+    "image": "/images/cat-peptides.jpg",
+    "body": [
+      {
+        "paragraphs": [
+          "Your Patient Portal has two inboxes: one for your clinician and one for our support team. Use the clinician inbox for medical questions and the support inbox for account, shipping or billing questions.",
+          "If you ever experience severe symptoms or a medical emergency, call 911 — messaging is not monitored for emergencies."
+        ]
+      }
+    ]
+  }
+]

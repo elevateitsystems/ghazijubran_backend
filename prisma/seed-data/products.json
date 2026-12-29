@@ -1,0 +1,1013 @@
+[
+  {
+    "slug": "compounded-semaglutide",
+    "name": "Compounded Semaglutide",
+    "categorySlug": "weight-management",
+    "form": "Weekly injection",
+    "tagline": "Weekly GLP-1 for steady, sustainable loss.",
+    "groupLabel": null,
+    "description": "A once-weekly compounded GLP-1 medication, prescribed only if a licensed provider finds it appropriate. Your dose is adjusted gradually with ongoing check-ins.",
+    "image": "/images/cat-weight.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 179
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 169
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 160
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 135
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Prescription dosed by a licensed U.S. provider",
+      "Online assessment and provider review",
+      "Secure messaging and check-ins",
+      "Discreet shipping if prescribed",
+      "Supplies, shipping and monitoring included"
+    ],
+    "howToTake": [
+      "Administered as a once-weekly subcutaneous injection, usually starting at a low dose that your provider increases gradually.",
+      "Message your care team any time about doses or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Mostly mild and temporary:",
+    "sideEffectsItems": [
+      "Nausea",
+      "Reduced appetite",
+      "Constipation",
+      "Injection-site tenderness"
+    ]
+  },
+  {
+    "slug": "compounded-tirzepatide",
+    "name": "Compounded Tirzepatide",
+    "categorySlug": "weight-management",
+    "form": "Weekly injection",
+    "tagline": "Weekly dual-action GLP-1 / GIP treatment, if prescribed.",
+    "groupLabel": null,
+    "description": "A once-weekly compounded GLP-1 / GIP medication, prescribed only if a licensed provider finds it appropriate for your health history and goals.",
+    "image": "/images/product-tirzepatide.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 329
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 289
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 255
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 235
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Administered as a once-weekly subcutaneous injection, with your dose adjusted gradually by your provider.",
+      "Message your care team any time about doses or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Mostly mild and temporary:",
+    "sideEffectsItems": [
+      "Nausea",
+      "Reduced appetite",
+      "Diarrhea or constipation",
+      "Injection-site tenderness"
+    ]
+  },
+  {
+    "slug": "sildenafil",
+    "name": "Sildenafil",
+    "categorySlug": "sexual-health",
+    "form": "Tablets, as needed",
+    "tagline": "As-needed ED treatment, reviewed by a provider.",
+    "groupLabel": null,
+    "description": "An oral ED medication taken as needed, prescribed only after a licensed provider reviews your health history.",
+    "image": "/images/cat-sexual.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 49
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 45
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 40
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 30
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "tadalafil",
+    "name": "Tadalafil",
+    "categorySlug": "sexual-health",
+    "form": "Tablets, daily or as needed",
+    "tagline": "Daily or as-needed ED treatment.",
+    "groupLabel": null,
+    "description": "An oral ED medication that can be taken daily or as needed, prescribed only after provider review.",
+    "image": "/images/cat-sexual.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 59
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 52
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 45
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 35
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "pt-141",
+    "name": "PT-141",
+    "categorySlug": "sexual-health",
+    "form": "Injection",
+    "tagline": "For low desire, if prescribed.",
+    "groupLabel": null,
+    "description": "A compounded injectable option for low desire, prescribed only if a licensed provider finds it appropriate.",
+    "image": "/images/cat-sexual.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 169
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 159
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 149
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 129
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "nad-plus",
+    "name": "NAD+",
+    "categorySlug": "peptides",
+    "form": "Injection",
+    "tagline": "For energy and longevity support.",
+    "groupLabel": null,
+    "description": "A compounded injectable NAD+ option, evaluated by a licensed provider as part of your plan.",
+    "image": "/images/cat-peptides.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 199
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 191
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 183
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 167
+        },
+        {
+          "months": 12,
+          "monthlyPrice": 125
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "sermorelin",
+    "name": "Sermorelin",
+    "categorySlug": "peptides",
+    "form": "Injection",
+    "tagline": "Peptide therapy, reviewed by a provider.",
+    "groupLabel": null,
+    "description": "A compounded injectable peptide, prescribed only if a licensed provider finds it appropriate.",
+    "image": "/images/cat-peptides.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 159
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 154
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 149
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 135
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "glutathione",
+    "name": "Glutathione",
+    "categorySlug": "peptides",
+    "form": "Injection",
+    "tagline": "Antioxidant support, if prescribed.",
+    "groupLabel": null,
+    "description": "A compounded injectable glutathione option, evaluated by a licensed provider.",
+    "image": "/images/cat-peptides.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 100
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 96
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 92
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 83
+        },
+        {
+          "months": 12,
+          "monthlyPrice": 75
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "finasteride",
+    "name": "Finasteride",
+    "categorySlug": "anti-aging",
+    "form": "Daily tablet",
+    "tagline": "For thinning and shedding.",
+    "groupLabel": "Hair loss",
+    "description": "A daily oral hair-loss treatment, prescribed only after provider review.",
+    "image": "/images/product-hairloss.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 25
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 24
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 22
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 18
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "minoxidil",
+    "name": "Minoxidil",
+    "categorySlug": "anti-aging",
+    "form": "Topical",
+    "tagline": "Topical support for regrowth.",
+    "groupLabel": "Hair loss",
+    "description": "A topical hair-loss treatment applied as directed by your provider.",
+    "image": "/images/product-hairloss.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 22
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 20
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 18
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 15
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "tretinoin-gel",
+    "name": "Tretinoin Gel",
+    "categorySlug": "anti-aging",
+    "form": "Topical",
+    "tagline": "For texture, tone and fine lines.",
+    "groupLabel": "Skincare",
+    "description": "A prescription topical retinoid, prescribed only after provider review.",
+    "image": "/images/cat-antiaging.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 79
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 74
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 69
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 59
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "cashmere-cream",
+    "name": "Cashmere Cream",
+    "categorySlug": "anti-aging",
+    "form": "Topical",
+    "tagline": "Compounded skincare cream.",
+    "groupLabel": "Skincare",
+    "description": "A compounded topical cream evaluated by a licensed provider.",
+    "image": "/images/cat-antiaging.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 75
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 70
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 65
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 55
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "ghk-cu-cream",
+    "name": "GHK-Cu Cream",
+    "categorySlug": "anti-aging",
+    "form": "Topical",
+    "tagline": "Peptide skincare, if prescribed.",
+    "groupLabel": "Skincare",
+    "description": "A compounded topical peptide cream evaluated by a licensed provider.",
+    "image": "/images/cat-antiaging.jpg",
+    "pricing": {
+      "kind": "priced",
+      "plans": [
+        {
+          "months": 1,
+          "monthlyPrice": 139
+        },
+        {
+          "months": 2,
+          "monthlyPrice": 129
+        },
+        {
+          "months": 3,
+          "monthlyPrice": 119
+        },
+        {
+          "months": 6,
+          "monthlyPrice": 99
+        }
+      ]
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "biest-progesterone",
+    "name": "BIEST + Progesterone",
+    "categorySlug": "hormone-therapy",
+    "form": "Topical",
+    "tagline": null,
+    "groupLabel": "Women's hormones (HRT)",
+    "description": "A compounded topical hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/cat-hormone.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Individualized topical formulation, if prescribed",
+      "Secure messaging and ongoing care-team check-ins",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step dosing instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "dhea-cream",
+    "name": "DHEA Cream",
+    "categorySlug": "hormone-therapy",
+    "form": "Topical",
+    "tagline": null,
+    "groupLabel": "Women's hormones (HRT)",
+    "description": "A compounded topical hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/cat-hormone.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Individualized topical formulation, if prescribed",
+      "Secure messaging and ongoing care-team check-ins",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step dosing instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "estradiol-starter",
+    "name": "Estradiol Starter",
+    "categorySlug": "hormone-therapy",
+    "form": "Oral",
+    "tagline": null,
+    "groupLabel": "Women's hormones (HRT)",
+    "description": "A compounded oral hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/cat-hormone.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Individualized oral formulation, if prescribed",
+      "Secure messaging and ongoing care-team check-ins",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step dosing instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "liothyronine-t3-sr",
+    "name": "Liothyronine T3 SR",
+    "categorySlug": "hormone-therapy",
+    "form": "Oral",
+    "tagline": null,
+    "groupLabel": "Women's hormones (HRT)",
+    "description": "A compounded oral hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/cat-hormone.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Individualized oral formulation, if prescribed",
+      "Secure messaging and ongoing care-team check-ins",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step dosing instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "methylcobalamin-b12",
+    "name": "Methylcobalamin B12",
+    "categorySlug": "hormone-therapy",
+    "form": "Injection",
+    "tagline": null,
+    "groupLabel": "Women's hormones (HRT)",
+    "description": "A compounded injection hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/cat-hormone.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Individualized injection formulation, if prescribed",
+      "Secure messaging and ongoing care-team check-ins",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step dosing instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "progesterone",
+    "name": "Progesterone",
+    "categorySlug": "hormone-therapy",
+    "form": "Oral",
+    "tagline": null,
+    "groupLabel": "Women's hormones (HRT)",
+    "description": "A compounded oral hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/cat-hormone.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Individualized oral formulation, if prescribed",
+      "Secure messaging and ongoing care-team check-ins",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step dosing instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "t3-t4-thyroid-combo",
+    "name": "T3/T4 Thyroid Combo",
+    "categorySlug": "hormone-therapy",
+    "form": "Oral",
+    "tagline": null,
+    "groupLabel": "Women's hormones (HRT)",
+    "description": "A compounded oral hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/cat-hormone.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Individualized oral formulation, if prescribed",
+      "Secure messaging and ongoing care-team check-ins",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step dosing instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "testosterone-cream",
+    "name": "Testosterone Cream",
+    "categorySlug": "hormone-therapy",
+    "form": "Topical",
+    "tagline": null,
+    "groupLabel": "Men's hormones (TRT)",
+    "description": "This treatment isn't offered online right now. Join the assessment for other men's hormone options your provider may recommend.",
+    "image": "/images/product-mens.jpg",
+    "pricing": {
+      "kind": "unavailable",
+      "reason": "This treatment isn't offered online right now."
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "testosterone-troche",
+    "name": "Testosterone Troche",
+    "categorySlug": "hormone-therapy",
+    "form": "Dissolves in mouth",
+    "tagline": null,
+    "groupLabel": "Men's hormones (TRT)",
+    "description": "This treatment isn't offered online right now. Join the assessment for other men's hormone options your provider may recommend.",
+    "image": "/images/product-mens.jpg",
+    "pricing": {
+      "kind": "unavailable",
+      "reason": "This treatment isn't offered online right now."
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "testosterone-cypionate",
+    "name": "Testosterone Cypionate",
+    "categorySlug": "hormone-therapy",
+    "form": "Injection",
+    "tagline": null,
+    "groupLabel": "Men's hormones (TRT)",
+    "description": "This treatment isn't offered online right now. Join the assessment for other men's hormone options your provider may recommend.",
+    "image": "/images/product-mens.jpg",
+    "pricing": {
+      "kind": "unavailable",
+      "reason": "This treatment isn't offered online right now."
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "testosterone-enanthate",
+    "name": "Testosterone Enanthate",
+    "categorySlug": "hormone-therapy",
+    "form": "Injection",
+    "tagline": null,
+    "groupLabel": "Men's hormones (TRT)",
+    "description": "This treatment isn't offered online right now. Join the assessment for other men's hormone options your provider may recommend.",
+    "image": "/images/product-mens.jpg",
+    "pricing": {
+      "kind": "unavailable",
+      "reason": "This treatment isn't offered online right now."
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "enclomiphene",
+    "name": "Enclomiphene",
+    "categorySlug": "hormone-therapy",
+    "form": "Oral",
+    "tagline": null,
+    "groupLabel": "Men's hormones (TRT)",
+    "description": "A oral men's hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/product-mens.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "hcg-10000-iu",
+    "name": "HCG 10,000 IU",
+    "categorySlug": "hormone-therapy",
+    "form": "Injection",
+    "tagline": null,
+    "groupLabel": "Men's hormones (TRT)",
+    "description": "A injection men's hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/product-mens.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "anastrozole",
+    "name": "Anastrozole",
+    "categorySlug": "hormone-therapy",
+    "form": "Oral",
+    "tagline": null,
+    "groupLabel": "Men's hormones (TRT)",
+    "description": "A oral men's hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/product-mens.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "kyzatrax",
+    "name": "Kyzatrax",
+    "categorySlug": "hormone-therapy",
+    "form": "Oral capsules",
+    "tagline": null,
+    "groupLabel": "Men's hormones (TRT)",
+    "description": "This treatment isn't offered online right now. Join the assessment for other men's hormone options your provider may recommend.",
+    "image": "/images/product-mens.jpg",
+    "pricing": {
+      "kind": "unavailable",
+      "reason": "This treatment isn't offered online right now."
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  },
+  {
+    "slug": "gonadorelin",
+    "name": "Gonadorelin",
+    "categorySlug": "hormone-therapy",
+    "form": "Injection",
+    "tagline": null,
+    "groupLabel": "Men's hormones (TRT)",
+    "description": "A injection men's hormone therapy option evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "image": "/images/product-mens.jpg",
+    "pricing": {
+      "kind": "after-review"
+    },
+    "whatYouGet": [
+      "Online assessment and U.S.-licensed provider review",
+      "Prescription dosed by a licensed U.S. provider, if appropriate",
+      "Secure messaging and check-ins with your care team",
+      "Free discreet shipping from a state-licensed U.S. pharmacy",
+      "Clear step-by-step instructions"
+    ],
+    "howToTake": [
+      "Use exactly as directed by your prescribing provider. Your dosing instructions are included with every shipment.",
+      "Message your care team any time about doses, side effects or adjusting your plan."
+    ],
+    "sideEffectsIntro": "Your provider will review potential side effects with you before prescribing and is available through secure messaging if anything changes.",
+    "sideEffectsItems": []
+  }
+]

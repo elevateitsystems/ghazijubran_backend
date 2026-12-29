@@ -1,0 +1,308 @@
+[
+  {
+    "code": "AL",
+    "name": "Alabama",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "AK",
+    "name": "Alaska",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "AZ",
+    "name": "Arizona",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "AR",
+    "name": "Arkansas",
+    "available": true,
+    "requiresVideoVisit": true
+  },
+  {
+    "code": "CA",
+    "name": "California",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "CO",
+    "name": "Colorado",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "CT",
+    "name": "Connecticut",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "DE",
+    "name": "Delaware",
+    "available": true,
+    "requiresVideoVisit": true
+  },
+  {
+    "code": "DC",
+    "name": "District of Columbia",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "FL",
+    "name": "Florida",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "GA",
+    "name": "Georgia",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "HI",
+    "name": "Hawaii",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "ID",
+    "name": "Idaho",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "IL",
+    "name": "Illinois",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "IN",
+    "name": "Indiana",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "IA",
+    "name": "Iowa",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "KS",
+    "name": "Kansas",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "KY",
+    "name": "Kentucky",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "LA",
+    "name": "Louisiana",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "ME",
+    "name": "Maine",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "MD",
+    "name": "Maryland",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "MA",
+    "name": "Massachusetts",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "MI",
+    "name": "Michigan",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "MN",
+    "name": "Minnesota",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "MS",
+    "name": "Mississippi",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "MO",
+    "name": "Missouri",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "MT",
+    "name": "Montana",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "NE",
+    "name": "Nebraska",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "NV",
+    "name": "Nevada",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "NH",
+    "name": "New Hampshire",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "NJ",
+    "name": "New Jersey",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "NM",
+    "name": "New Mexico",
+    "available": true,
+    "requiresVideoVisit": true
+  },
+  {
+    "code": "NY",
+    "name": "New York",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "NC",
+    "name": "North Carolina",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "ND",
+    "name": "North Dakota",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "OH",
+    "name": "Ohio",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "OK",
+    "name": "Oklahoma",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "OR",
+    "name": "Oregon",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "PA",
+    "name": "Pennsylvania",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "RI",
+    "name": "Rhode Island",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "SC",
+    "name": "South Carolina",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "SD",
+    "name": "South Dakota",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "TN",
+    "name": "Tennessee",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "TX",
+    "name": "Texas",
+    "available": false,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "UT",
+    "name": "Utah",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "VT",
+    "name": "Vermont",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "VA",
+    "name": "Virginia",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "WA",
+    "name": "Washington",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "WV",
+    "name": "West Virginia",
+    "available": true,
+    "requiresVideoVisit": true
+  },
+  {
+    "code": "WI",
+    "name": "Wisconsin",
+    "available": true,
+    "requiresVideoVisit": false
+  },
+  {
+    "code": "WY",
+    "name": "Wyoming",
+    "available": true,
+    "requiresVideoVisit": false
+  }
+]

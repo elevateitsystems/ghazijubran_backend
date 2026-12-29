@@ -1,6 +1,5 @@
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["fullTextSearchPostgres"]
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -8,688 +7,833 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Account {
-  id         String   @id @default(cuid())
-  created_at DateTime @default(now())
-  updated_at DateTime @default(now())
+// Fields ending in "Enc" hold health data encrypted by the application (AES-256-GCM).
+// They cannot be searched or read directly in the database.
 
-  user_id String
-  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+// ───────────── Accounts ─────────────
 
-  type                String?
-  provider            String?
-  provider_account_id String?
-  refresh_token       String?
-  access_token        String?
-  expires_at          DateTime?
-  token_type          String?
-  scope               String?
-  id_token            String?
-  session_state       String?
-
-  @@unique([provider, provider_account_id])
-  @@map("accounts")
+enum UserRole {
+  member
+  admin
 }
 
 model User {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
-  status     Int?      @default(1) @db.SmallInt
+  id          String    @id @default(uuid())
+  email       String    @unique // always lowercase
+  role        UserRole  @default(member)
+  name        String? // staff display name
+  lastLoginAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
-  approved_at  DateTime?
-  availability String?
+  // Staff only. Patients sign in with an emailed code and have no password.
+  passwordHash  String?
+  totpSecretEnc String?
+  totpEnabledAt DateTime?
+  totpLastStep  Int? // blocks reuse of a code
 
-  google_id   String? @unique
-  facebook_id String? @unique
-  apple_id    String? @unique
-
-  email      String? @unique
-  username   String? @unique
-  name       String? @db.VarChar(255)
-  first_name String? @db.VarChar(255)
-  last_name  String? @db.VarChar(255)
-  password   String? @db.VarChar(255)
-  domain     String? @unique
-  avatar     String?
-
-  phone_number  String?
-  country       String?
-  state         String?
-  city          String?
-  address       String?
-  zip_code      String?
-  gender        String?
-  date_of_birth DateTime? @db.Date
-  lastSeenAt    DateTime? @map("last_seen_at")
-
-  // billing id. e.g. stripe customer id
-  billing_id String?
-
-  type              String?   @default("user")
-  email_verified_at DateTime?
-
-  is_two_factor_enabled Int?    @default(0)
-  two_factor_secret     String? // secret key for two factor authentication
-
-  accounts                  Account[]
-  creator_conversations     Conversation[] @relation("creator")
-  participant_conversations Conversation[] @relation("participant")
-  receiver_messages         Message[]      @relation("receiver")
-  sender_messages           Message[]      @relation("sender")
-  deleted_messages          Message[]      @relation("message_deleted_by")
-  receiver_notifications    Notification[] @relation("receiver")
-  sender_notifications      Notification[] @relation("sender")
-  memberships               Membership[]
-  blocksInitiated           Block[]        @relation("Blocker")
-  blockedBy                 Block[]        @relation("Blocked")
-  callParticipations        CallParticipant[]
-  startedCalls              CallSession[]  @relation("CallStartedBy")
-  reportsFiled              Report[]       @relation("ReportReporter")
-
-  user_payment_methods UserPaymentMethod[]
-  user_settings        UserSetting[]
-  ucodes               Ucode[]
-  roles                Role[]
-  role_users           RoleUser[]
-
-  payment_transactions PaymentTransaction[]
-  paymentMethods       PaymentMethod[]
-
-  subscription   Subscription? @relation(fields: [subscriptionId], references: [id])
-  subscriptionId String?
+  sessions Session[]
+  patient  PatientProfile?
 
   @@map("users")
 }
 
-model Ucode {
-  id         String   @id @default(cuid())
-  created_at DateTime @default(now())
-  updated_at DateTime @default(now())
-  status     Int?     @default(1) @db.SmallInt
-
-  user_id String?
-  user    User?   @relation(fields: [user_id], references: [id])
-
-  token      String?
-  email      String?
-  expired_at DateTime?
-
-  @@map("ucodes")
+enum OtpPurpose {
+  sign_in
+  email_change
 }
 
-model Role {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
+model OtpCode {
+  id         String     @id @default(uuid())
+  email      String
+  purpose    OtpPurpose
+  userId     String?
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int        @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime   @default(now())
 
-  status Int?    @default(1) @db.SmallInt
-  title  String?
-  name   String?
-
-  user_id String?
-  user    User?   @relation(fields: [user_id], references: [id], onDelete: Cascade)
-
-  permission_roles PermissionRole[]
-  role_users       RoleUser[]
-  permissions      Permission[]     @relation("PermissionToRole")
-
-  @@map("roles")
+  @@index([email, purpose, createdAt])
+  @@index([expiresAt])
+  @@map("otp_codes")
 }
 
-model Permission {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
+model Session {
+  id         String    @id @default(uuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  mfaPending Boolean   @default(false) // staff who still owe a second factor
+  signedInAt DateTime  @default(now())
+  expiresAt  DateTime
+  revokedAt  DateTime?
 
-  status     Int?    @default(1) @db.SmallInt
-  title      String?
-  action     String?
-  subject    String?
-  conditions String?
-  fields     String?
-
-  permission_roles PermissionRole[]
-  roles            Role[]           @relation("PermissionToRole")
-
-  @@map("permissions")
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
 }
 
-model PermissionRole {
-  created_at DateTime @default(now())
-  updated_at DateTime @default(now())
-
-  permission_id String
-  permission    Permission @relation(fields: [permission_id], references: [id], onDelete: Cascade)
-
-  role_id String
-  role    Role   @relation(fields: [role_id], references: [id], onDelete: Cascade)
-
-  @@id([permission_id, role_id])
-  @@map("permission_roles")
+enum PhoneType {
+  cell
+  home
+  work
 }
 
-model RoleUser {
-  created_at DateTime @default(now())
-  updated_at DateTime @default(now())
-
-  role_id String
-  role    Role   @relation(fields: [role_id], references: [id], onDelete: Cascade)
-
-  user_id String
-  user    User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
-
-  @@id([role_id, user_id])
-  @@map("role_users")
+enum Gender {
+  female
+  male
+  prefer_not @map("prefer-not")
 }
 
-// this table stores notification event
-model NotificationEvent {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
-
-  status Int?    @default(1) @db.SmallInt
-  type   String?
-  text   String?
-
-  notifications Notification[]
-
-  @@map("notification_events")
+enum PatientStatus {
+  active
+  at_risk  @map("at-risk")
+  inactive
 }
 
-model Notification {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
-
-  read_at DateTime?
-
-  status Int? @default(1) @db.SmallInt
-
-  sender_id String?
-  sender    User?   @relation("sender", fields: [sender_id], references: [id])
-
-  receiver_id String?
-  receiver    User?   @relation("receiver", fields: [receiver_id], references: [id])
-
-  notification_event_id String?
-  notification_event    NotificationEvent? @relation(fields: [notification_event_id], references: [id])
-
-  entity_id String?
-
-  @@map("notifications")
+enum IdVerificationStatus {
+  verified
+  pending
 }
 
-model UserPaymentMethod {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
+model PatientProfile {
+  id                   String               @id @default(uuid())
+  userId               String               @unique
+  user                 User                 @relation(fields: [userId], references: [id], onDelete: Restrict)
+  firstName            String
+  lastName             String
+  phone                String?
+  phoneType            PhoneType?
+  dateOfBirth          DateTime             @db.Date
+  gender               Gender
+  line1                String
+  line2                String?
+  city                 String
+  zip                  String
+  stateCode            String               @db.Char(2)
+  state                State                @relation(fields: [stateCode], references: [code])
+  emailOptIn           Boolean              @default(true)
+  smsOptIn             Boolean              @default(false)
+  reminders            Boolean              @default(true)
+  status               PatientStatus        @default(active)
+  idVerificationStatus IdVerificationStatus @default(pending)
+  idVerificationScore  Int?
+  healthEnc            String? // latest height, weight, BP, medications, conditions, allergies, pregnancy
+  pendingEmail         String?
+  mdiPatientId         String?              @unique
+  stripeCustomerId     String?              @unique
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
 
-  user_id String?
-  user    User?   @relation(fields: [user_id], references: [id])
+  intakes          Intake[]
+  cases            Case[]
+  prescriptions    Prescription[]
+  refillRequests   RefillRequest[]
+  orders           Order[]
+  subscriptions    Subscription[]
+  payments         Payment[]
+  threads          MessageThread[]
+  files            FileObject[]
+  documents        Document[]
+  documentRequests DocumentRequest[]
 
-  payment_method_id String?
-  checkout_id       String?
-
-  @@map("user_payment_methods")
+  @@index([lastName, firstName])
+  @@map("patient_profiles")
 }
 
-model PaymentTransaction {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
+// ───────────── Catalog ─────────────
 
-  store_id String?
+model Category {
+  slug            String         @id
+  name            String
+  headline        String
+  subline         String
+  heroTitle       String
+  heroDescription String
+  image           String
+  chips           String[]
+  faqIds          String[]
+  sortOrder       Int            @default(0)
+  groups          ProductGroup[]
+  products        Product[]
 
-  user_id String?
-  user    User?   @relation(fields: [user_id], references: [id])
-
-  order_id         String?
-  type             String?  @default("order")
-  withdraw_via     String?  @default("wallet")
-  provider         String?
-  reference_number String?
-  status           String?  @default("pending")
-  raw_status       String?
-  amount           Decimal?
-  currency         String?
-  paid_amount      Decimal?
-  paid_currency    String?
-
-  @@map("payment_transactions")
+  @@map("categories")
 }
 
-enum Interval {
-  MONTH
-  YEAR
+model ProductGroup {
+  id           String             @id
+  categorySlug String
+  category     Category           @relation(fields: [categorySlug], references: [slug], onDelete: Cascade)
+  title        String
+  subtitle     String
+  sortOrder    Int                @default(0)
+  items        ProductGroupItem[]
+
+  @@map("product_groups")
 }
 
-model SubsPlan {
-  id                String  @id @default(cuid())
+model ProductGroupItem {
+  groupId     String
+  group       ProductGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  productSlug String
+  product     Product      @relation(fields: [productSlug], references: [slug], onDelete: Cascade)
+  sortOrder   Int          @default(0)
+
+  @@id([groupId, productSlug])
+  @@map("product_group_items")
+}
+
+enum PricingKind {
+  priced
+  after_review @map("after-review")
+  unavailable
+}
+
+model Product {
+  slug              String             @id
+  categorySlug      String
+  category          Category           @relation(fields: [categorySlug], references: [slug])
   name              String
-  slug              String  @unique // free, premium_monthly, premium_yearly
-  description       String?
-  price_description String?
+  form              String
+  description       String
+  image             String
+  groupLabel        String?
+  tagline           String?
+  pricingKind       PricingKind
+  unavailableReason String?
+  whatYouGet        String[]
+  howToTake         String[]
+  sideEffectsIntro  String
+  sideEffectsItems  String[]
+  tag               String // admin case filter, for example GLP-1
+  mdiOfferingId     String? // set once offerings exist in MD Integrations
+  sortOrder         Int                @default(0)
+  prices            PlanPrice[]
+  groupItems        ProductGroupItem[]
+  intakes           Intake[]
+  subscriptions     Subscription[]
 
-  // Billing details
-  isFree        Boolean   @default(false)
-  price         Decimal?
-  currency      String?
-  interval      Interval?
-  intervalCount Int?
-
-  // Stripe
-  stripeProductId String?
-  stripePriceId   String?
-
-  // Trial (for free plan)
-  trialDays Int?
-  type      SubscriptionPlan @default(FREE)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  subscriptions Subscription[]
+  @@index([categorySlug])
+  @@map("products")
 }
 
-model PaymentMethod {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
+model PlanPrice {
+  productSlug       String
+  product           Product @relation(fields: [productSlug], references: [slug], onDelete: Cascade)
+  months            Int
+  monthlyPriceCents Int
 
-  status            Int?    @default(1) @db.SmallInt
-  type              String?
-  brand             String?
-  last4             String?
-  exp_month         Int?
-  exp_year          Int?
-  cardholder_name   String?
-  payment_method_id String
+  @@id([productSlug, months])
+  @@map("plan_prices")
+}
 
-  sort_order Int? @default(0)
+model State {
+  code               String           @id @db.Char(2)
+  name               String
+  available          Boolean          @default(true)
+  requiresVideoVisit Boolean          @default(false)
+  patients           PatientProfile[]
 
-  user_id String
-  user    User?  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  @@map("states")
+}
 
-  @@map("payment_methods")
+// ───────────── Intake ─────────────
+
+model Questionnaire {
+  key          String // for example qn_default
+  version      Int
+  active       Boolean  @default(true)
+  categorySlug String? // null = used when nothing more specific matches
+  productSlug  String?
+  questions    Json
+  createdAt    DateTime @default(now())
+  intakes      Intake[]
+
+  @@id([key, version])
+  @@map("questionnaires")
+}
+
+model Intake {
+  id                        String         @id @default(uuid())
+  patientId                 String
+  patient                   PatientProfile @relation(fields: [patientId], references: [id])
+  idempotencyKey            String?        @unique
+  payloadHash               String
+  stateCode                 String         @db.Char(2)
+  goal                      String
+  productSlug               String
+  product                   Product        @relation(fields: [productSlug], references: [slug])
+  months                    Int?
+  monthlyPriceCentsAtSubmit Int?
+  dueTodayCentsAtSubmit     Int?
+  questionnaireKey          String
+  questionnaireVersion      Int
+  questionnaire             Questionnaire  @relation(fields: [questionnaireKey, questionnaireVersion], references: [key, version])
+  healthEnc                 String
+  answersEnc                String // full question text and answers, as the patient saw them
+  hasCriticalAnswers        Boolean        @default(false)
+  idFileId                  String
+  requiresVideoVisit        Boolean        @default(false)
+  telehealthConsentAt       DateTime
+  termsConsentAt            DateTime
+  consentVersions           Json
+  consentIp                 String?
+  createdAt                 DateTime       @default(now())
+  case                      Case?
+
+  @@index([patientId])
+  @@map("intakes")
+}
+
+// ───────────── Care ─────────────
+
+enum CaseStatus {
+  created
+  assigned
+  waiting
+  support
+  approved
+  processing
+  completed
+  cancelled
+}
+
+enum CaseSync {
+  async
+  live
+}
+
+enum MdiSyncState {
+  awaiting_payment_method // held until a card is saved
+  pending
+  sending
+  synced
+  failed
+}
+
+model Case {
+  id              String              @id @default(uuid())
+  number          Int                 @unique @default(autoincrement()) // shown as CRX-<number>
+  patientId       String
+  patient         PatientProfile      @relation(fields: [patientId], references: [id])
+  intakeId        String?             @unique
+  intake          Intake?             @relation(fields: [intakeId], references: [id])
+  productSlug     String
+  productName     String
+  status          CaseStatus          @default(created)
+  onHold          Boolean             @default(false)
+  holdReason      String?
+  clinicianName   String?
+  clinicianSuffix String?
+  clinicianMdiId  String?
+  sync            CaseSync            @default(async)
+  tag             String
+  stateCode       String              @db.Char(2)
+  clinicalNoteEnc String?
+  mdiCaseId       String?             @unique
+  mdiState        MdiSyncState        @default(pending)
+  mdiError        String?
+  mdiSyncedAt     DateTime?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  history         CaseStatusHistory[]
+  tasks           PatientTask[]
+  prescriptions   Prescription[]
+  orders          Order[]
+  subscription    Subscription?
+
+  @@index([patientId, createdAt])
+  @@index([status])
+  @@index([mdiState])
+  @@map("cases")
+}
+
+model CaseStatusHistory {
+  id     String     @id @default(uuid())
+  caseId String
+  case   Case       @relation(fields: [caseId], references: [id])
+  status CaseStatus
+  note   String
+  at     DateTime   @default(now())
+
+  @@index([caseId, at])
+  @@map("case_status_history")
+}
+
+enum TaskKind {
+  upload
+  video
+}
+
+model PatientTask {
+  id          String    @id @default(uuid())
+  caseId      String
+  case        Case      @relation(fields: [caseId], references: [id])
+  key         String // stable name, so the same task is never added twice
+  title       String
+  description String
+  kind        TaskKind
+  actionLabel String
+  actionHref  String
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@unique([caseId, key])
+  @@map("patient_tasks")
+}
+
+model Prescription {
+  id               String          @id @default(uuid())
+  patientId        String
+  patient          PatientProfile  @relation(fields: [patientId], references: [id])
+  caseId           String
+  case             Case            @relation(fields: [caseId], references: [id])
+  mdiId            String?         @unique
+  name             String
+  pharmacy         String
+  directions       String
+  quantity         String
+  daysSupply       String
+  refillsRemaining Int
+  image            String
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  refillRequests   RefillRequest[]
+
+  @@index([patientId, createdAt])
+  @@map("prescriptions")
+}
+
+enum RequestStatus {
+  requested
+  approved
+  done
+  rejected
+}
+
+model RefillRequest {
+  id             String         @id @default(uuid())
+  patientId      String
+  patient        PatientProfile @relation(fields: [patientId], references: [id])
+  prescriptionId String
+  prescription   Prescription   @relation(fields: [prescriptionId], references: [id])
+  detailsEnc     String // weight, side effects, adherence, notes
+  urgent         Boolean        @default(false)
+  confirmedAt    DateTime
+  status         RequestStatus  @default(requested)
+  createdAt      DateTime       @default(now())
+
+  @@index([patientId])
+  @@map("refill_requests")
+}
+
+// ───────────── Commerce ─────────────
+
+enum OrderStatus {
+  upcoming
+  scheduled
+  received
+  in_fulfillment @map("in-fulfillment")
+  shipped
+  delivered
+  cancelled
+}
+
+model Order {
+  id             String         @id @default(uuid())
+  seq            Int            @unique @default(autoincrement()) // shown as ORD-<seq>
+  patientId      String
+  patient        PatientProfile @relation(fields: [patientId], references: [id])
+  caseId         String
+  case           Case           @relation(fields: [caseId], references: [id])
+  mdiId          String?        @unique
+  sequenceNumber Int
+  sequenceTotal  Int
+  productName    String
+  status         OrderStatus
+  scheduledFor   DateTime?      @db.Date
+  trackingNumber String?
+  trackingUrl    String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([patientId])
+  @@map("orders")
+}
+
+enum SubscriptionStatus {
+  pending // waiting for approval and payment
+  active
+  paused
+  cancelled
 }
 
 model Subscription {
-  id     String @id @default(cuid())
-  userId String
+  id                    String                @id @default(uuid())
+  patientId             String
+  patient               PatientProfile        @relation(fields: [patientId], references: [id])
+  caseId                String                @unique
+  case                  Case                  @relation(fields: [caseId], references: [id])
+  productSlug           String
+  product               Product               @relation(fields: [productSlug], references: [slug])
+  planName              String
+  monthlyPriceCents     Int
+  months                Int
+  startedOn             DateTime?             @db.Date
+  renewsOn              DateTime?             @db.Date
+  status                SubscriptionStatus    @default(pending)
+  stripeSetupIntentId   String?               @unique
+  stripePaymentMethodId String?
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  requests              SubscriptionRequest[]
+  payments              Payment[]
 
-  planId String
-  plan   SubsPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
-
-  // Required for tracking
-  startDate     DateTime  @default(now())
-  endDate       DateTime?
-  trialEndsAt   DateTime?
-  status        String?
-  remainingDays Int?
-
-  // Plan type
-  type String
-
-  // Stripe subscription
-  stripeSubId String?
-
-  // Auto-renew
-  isActive          Boolean @default(true)
-  cancelAtPeriodEnd Boolean @default(false)
-  isTrial           Boolean @default(false)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  users     User[]
-
+  @@index([patientId, createdAt])
   @@map("subscriptions")
 }
 
-enum SubscriptionPlan {
-  FREE
-  TRIALING
-  BASIC
-  PREMIUM
+enum SubscriptionRequestType {
+  pause
+  cancel
 }
 
-// ---------Start Chat schema---------
+model SubscriptionRequest {
+  id             String                  @id @default(uuid())
+  number         Int                     @unique @default(autoincrement())
+  subscriptionId String
+  subscription   Subscription            @relation(fields: [subscriptionId], references: [id])
+  type           SubscriptionRequestType
+  months         Int?
+  reason         String?
+  status         RequestStatus           @default(requested)
+  resolvedAt     DateTime?
+  resolvedById   String?
+  createdAt      DateTime                @default(now())
 
-enum MessageStatus {
-  PENDING
-  SENT
-  DELIVERED
-  READ
+  @@index([subscriptionId, status])
+  @@map("subscription_requests")
 }
 
-enum ConversationType {
-  DM
-  GROUP
+enum PaymentStatus {
+  pending
+  succeeded
+  failed
+  refunded
 }
 
-enum MemberRole {
-  MEMBER
-  ADMIN
+// Provider references only. Card numbers never reach this system.
+model Payment {
+  id                    String         @id @default(uuid())
+  patientId             String
+  patient               PatientProfile @relation(fields: [patientId], references: [id])
+  subscriptionId        String
+  subscription          Subscription   @relation(fields: [subscriptionId], references: [id])
+  amountCents           Int
+  currency              String         @default("usd")
+  status                PaymentStatus  @default(pending)
+  attempt               Int            @default(1)
+  stripePaymentIntentId String?        @unique
+  stripePaymentMethodId String // the card used, so a declined card is not tried again
+  failureCode           String?
+  paidAt                DateTime?
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+
+  @@unique([subscriptionId, attempt])
+  @@map("payments")
 }
 
-enum MessageKind {
-  TEXT
-  IMAGE
-  VIDEO
-  FILE
-  AUDIO
-  SYSTEM
+// ───────────── Messaging and files ─────────────
+
+enum Inbox {
+  clinician
+  support
 }
 
-enum CallKind {
-  AUDIO
-  VIDEO
+model MessageThread {
+  id                String         @id @default(uuid())
+  patientId         String
+  patient           PatientProfile @relation(fields: [patientId], references: [id])
+  inbox             Inbox
+  subject           String
+  archived          Boolean        @default(false)
+  patientLastReadAt DateTime?
+  staffLastReadAt   DateTime?
+  lastMessageAt     DateTime       @default(now())
+  createdAt         DateTime       @default(now())
+  messages          Message[]
+
+  @@index([patientId])
+  @@index([inbox, lastMessageAt])
+  @@map("message_threads")
 }
 
-enum ReportStatus {
-  OPEN
-  REVIEWED
-  RESOLVED
-  DISMISSED
+enum MessageAuthor {
+  patient
+  clinician
+  support
+  system
 }
 
-// message is used for conversation
+enum DeliveryState {
+  local // stays in this system
+  pending // waiting to be sent to MD Integrations
+  sent
+  failed
+}
+
 model Message {
-  id          String       @id @default(cuid())
-  createdAt   DateTime     @default(now()) @map("created_at")
-  updatedAt   DateTime     @default(now()) @map("updated_at")
-  deletedAt   DateTime?    @map("deleted_at")
-  readAt      DateTime?    @map("read_at")
+  id           String              @id @default(uuid())
+  threadId     String
+  thread       MessageThread       @relation(fields: [threadId], references: [id])
+  author       MessageAuthor
+  authorUserId String?
+  authorName   String
+  bodyEnc      String
+  sentAt       DateTime            @default(now())
+  readAt       DateTime?
+  deletedAt    DateTime?
+  mdiId        String?             @unique
+  delivery     DeliveryState       @default(local)
+  attachments  MessageAttachment[]
 
-  status MessageStatus? @default(PENDING)
-  kind   MessageKind    @default(TEXT)
-
-  senderId String? @map("sender_id")
-  sender   User?   @relation("sender", fields: [senderId], references: [id])
-
-  receiverId String? @map("receiver_id")
-  receiver   User?   @relation("receiver", fields: [receiverId], references: [id])
-
-  conversationId String?       @map("conversation_id")
-  conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: Cascade)
-
-  attachmentId String?      @map("attachment_id")
-  attachment   Attachment?  @relation(fields: [attachmentId], references: [id])
-  deletedById  String?      @map("deleted_by_id")
-  deletedBy    User?        @relation("message_deleted_by", fields: [deletedById], references: [id])
-  media_Url    String?      @map("media_url")
-  content      Json?
-  message      String?
-  reports      Report[]
-
-  @@index([conversationId, createdAt])
-  @@index([senderId])
-
+  @@index([threadId, sentAt])
+  @@index([delivery])
   @@map("messages")
 }
 
-// this table stores attachment of message
-model Attachment {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
+model MessageAttachment {
+  messageId String
+  message   Message    @relation(fields: [messageId], references: [id])
+  fileId    String     @unique
+  file      FileObject @relation(fields: [fileId], references: [id])
 
-  name     String?
-  type     String?
-  size     Int?
-  file     String?
-  file_alt String?
-
-  messages Message[]
-
-  @@map("attachments")
+  @@id([messageId, fileId])
+  @@map("message_attachments")
 }
 
-// this table stores conversation
-model Conversation {
-  id        String    @id @default(cuid())
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @default(now()) @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  type          ConversationType @default(DM)
-  title         String?
-  avatarUrl     String? @map("avatar_url")
-  senderTitle   String? @map("sender_title")
-  receiverTitle String? @map("receiver_title")
-  dmKey         String? @unique @map("dm_key")
-  createdBy     String? @map("created_by")
-
-  creatorId String? @map("creator_id")
-  creator   User?   @relation("creator", fields: [creatorId], references: [id])
-
-  participantId String? @map("participant_id")
-  participant   User?   @relation("participant", fields: [participantId], references: [id])
-
-  messages     Message[]
-  memberships  Membership[]
-  callSessions CallSession[]
-
-  @@index([type])
-  @@index([updatedAt])
-
-  @@map("conversations")
+enum FilePurpose {
+  intake_id          @map("intake-id")
+  intake_lab         @map("intake-lab")
+  document_request   @map("document-request")
+  message_attachment @map("message-attachment")
+  provider_document  @map("provider-document")
 }
 
-model Membership {
-  id        String    @id @default(cuid())
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @default(now()) @map("updated_at")
-  deletedAt DateTime? @map("deleted_at")
-
-  conversationId String       @map("conversation_id")
-  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
-
-  userId String @map("user_id")
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  role       MemberRole @default(MEMBER)
-  lastReadAt DateTime?  @map("last_read_at")
-  clearedAt  DateTime?  @map("cleared_at")
-  archivedAt DateTime?  @map("archived_at")
-
-  @@unique([conversationId, userId])
-  @@index([userId])
-  @@index([conversationId])
-  @@map("memberships")
+enum ScanStatus {
+  pending
+  clean
+  rejected
 }
 
-model Block {
-  id        String   @id @default(cuid())
-  createdAt DateTime @default(now()) @map("created_at")
+model FileObject {
+  id              String              @id @default(uuid())
+  patientId       String? // null until an intake is submitted
+  patient         PatientProfile?     @relation(fields: [patientId], references: [id])
+  uploadTokenHash String? // ties an anonymous upload to one browser
+  purpose         FilePurpose
+  name            String
+  mimeType        String
+  sizeBytes       Int
+  storageKey      String              @unique
+  scanStatus      ScanStatus          @default(pending)
+  usedAt          DateTime? // set once attached to something
+  expiresAt       DateTime? // abandoned uploads are deleted
+  mdiFileId       String?
+  createdAt       DateTime            @default(now())
+  attachments     MessageAttachment[]
+  documents       Document[]
 
-  blockerId String @map("blocker_id")
-  blocker   User   @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
-
-  blockedId String @map("blocked_id")
-  blocked   User   @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
-
-  @@unique([blockerId, blockedId])
-  @@index([blockedId])
-  @@map("blocks")
+  @@index([expiresAt])
+  @@index([patientId])
+  @@map("files")
 }
 
-model CallSession {
-  id        String    @id @default(cuid())
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @default(now()) @map("updated_at")
-  startedAt DateTime  @default(now()) @map("started_at")
-  endedAt   DateTime? @map("ended_at")
-
-  conversationId String       @map("conversation_id")
-  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
-
-  startedBy String @map("started_by")
-  starter   User   @relation("CallStartedBy", fields: [startedBy], references: [id], onDelete: Cascade)
-
-  kind         CallKind
-  participants CallParticipant[]
-
-  @@index([conversationId, endedAt])
-  @@map("call_sessions")
+enum StatusTone {
+  success
+  info
+  neutral
 }
 
-model CallParticipant {
-  id        String    @id @default(cuid())
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @default(now()) @map("updated_at")
-  joinedAt  DateTime  @default(now()) @map("joined_at")
-  leftAt    DateTime? @map("left_at")
-
-  callId String      @map("call_id")
-  call   CallSession @relation(fields: [callId], references: [id], onDelete: Cascade)
-
-  userId String @map("user_id")
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([callId, userId])
-  @@index([userId])
-  @@map("call_participants")
+enum DocumentAction {
+  View
+  Download
 }
 
-model Report {
-  id        String       @id @default(cuid())
-  createdAt DateTime     @default(now()) @map("created_at")
-  updatedAt DateTime     @default(now()) @map("updated_at")
+model Document {
+  id          String            @id @default(uuid())
+  patientId   String
+  patient     PatientProfile    @relation(fields: [patientId], references: [id])
+  fileId      String
+  file        FileObject        @relation(fields: [fileId], references: [id])
+  caseId      String?
+  name        String
+  type        String
+  statusLabel String
+  statusTone  StatusTone
+  action      DocumentAction
+  createdAt   DateTime          @default(now())
+  requests    DocumentRequest[]
 
-  messageId String  @map("message_id")
-  message   Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
-
-  reporterId String @map("reporter_id")
-  reporter   User   @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
-
-  reason String?
-  status ReportStatus @default(OPEN)
-
-  @@index([messageId])
-  @@index([reporterId])
-  @@map("reports")
+  @@index([patientId])
+  @@map("documents")
 }
 
-// ---------End Chat schema---------
+enum DocumentRequestStatus {
+  open
+  submitted
+}
+
+enum DocumentRequestKind {
+  drivers_license
+  intro_video
+  file
+}
+
+model DocumentRequest {
+  id          String                @id @default(uuid())
+  patientId   String
+  patient     PatientProfile        @relation(fields: [patientId], references: [id])
+  caseId      String?
+  kind        DocumentRequestKind
+  title       String
+  description String
+  status      DocumentRequestStatus @default(open)
+  documentId  String?
+  document    Document?             @relation(fields: [documentId], references: [id])
+  createdAt   DateTime              @default(now())
+
+  @@index([patientId, status])
+  @@map("document_requests")
+}
+
+// ───────────── Operations ─────────────
+
+enum ContactMethod {
+  video
+  phone
+}
+
+enum BookingStatus {
+  confirmed
+  cancelled
+}
+
+// A partial unique index in the migration allows one confirmed booking per slot.
+model Booking {
+  id            String        @id @default(uuid())
+  topicId       String
+  slotStart     DateTime
+  timeZone      String
+  contactMethod ContactMethod
+  firstName     String
+  lastName      String
+  email         String
+  phone         String?
+  stateCode     String?       @db.Char(2)
+  notesEnc      String?
+  consentAt     DateTime
+  status        BookingStatus @default(confirmed)
+  createdAt     DateTime      @default(now())
+
+  @@index([slotStart])
+  @@map("bookings")
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  topic     String
+  message   String
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
+
+// One row, id = 1.
+model AppSettings {
+  id                     Int     @id @default(1)
+  emailPatientOnMessage  Boolean @default(true)
+  emailSupportOnInternal Boolean @default(true)
+  smsPatients            Boolean @default(false)
+  customerSupport        String  @default("support@clinicsrx.com")
+  operationsSupport      String  @default("")
+  escalationSupport      String  @default("")
+
+  @@map("app_settings")
+}
+
+model AuditLog {
+  id          BigInt   @id @default(autoincrement())
+  actorUserId String?
+  action      String
+  entity      String
+  entityId    String?
+  ip          String?
+  at          DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([actorUserId, at])
+  @@map("audit_logs")
+}
+
+enum WebhookStatus {
+  received
+  processed
+  ignored
+  failed
+}
+
+model WebhookEvent {
+  id          String        @id @default(uuid())
+  provider    String // mdi or stripe
+  externalId  String // Stripe event id, or a hash of the MDI body
+  type        String
+  payloadEnc  String
+  status      WebhookStatus @default(received)
+  attempts    Int           @default(0)
+  error       String?
+  receivedAt  DateTime      @default(now())
+  processedAt DateTime?
+
+  @@unique([provider, externalId])
+  @@index([status, receivedAt])
+  @@map("webhook_events")
+}
+
+// ───────────── Content ─────────────
 
 model Faq {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
-
-  status     Int?    @default(1) @db.SmallInt
-  sort_order Int?    @default(0)
-  question   String?
-  answer     String?
+  id        String @id
+  question  String
+  answer    String
+  sortOrder Int    @default(0)
 
   @@map("faqs")
 }
 
-model Contact {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
+model BlogPost {
+  slug        String   @id
+  title       String
+  excerpt     String
+  category    String
+  readMinutes Int
+  publishedAt DateTime @db.Date
+  image       String
+  body        Json
 
-  name         String?
-  email        String?
-  phone_number String?
-  message      String?
-
-  @@map("contacts")
+  @@map("blog_posts")
 }
 
-model SocialMedia {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
+model LegalPage {
+  slug    String  @id
+  title   String
+  summary String
+  body    String?
+  version String  @default("draft")
 
-  status     Int?    @default(1) @db.SmallInt
-  sort_order Int?    @default(0)
-  name       String?
-  url        String?
-  icon       String?
-
-  @@map("social_medias")
+  @@map("legal_pages")
 }
-
-model WebsiteInfo {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
-
-  name                String?
-  phone_number        String?
-  email               String?
-  address             String?
-  logo                String?
-  favicon             String?
-  copyright           String?
-  cancellation_policy String?
-
-  @@map("website_infos")
-}
-
-model Setting {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
-
-  category      String?
-  label         String?
-  description   String?
-  key           String? @unique
-  default_value String?
-
-  user_settings UserSetting[]
-
-  @@map("settings")
-}
-
-model UserSetting {
-  id         String    @id @default(cuid())
-  created_at DateTime  @default(now())
-  updated_at DateTime  @default(now())
-  deleted_at DateTime?
-
-  user_id String?
-  user    User?   @relation(fields: [user_id], references: [id])
-
-  setting_id String?
-  setting    Setting? @relation(fields: [setting_id], references: [id])
-
-  value String?
-
-  @@map("user_settings")
-}
-
-// this table stores example
-// model Note {
-//   id                String  @id @default(cuid())
-//   created_at DateTime  @default(now())
-//   updated_at DateTime  @default(now())
-//   deleted_at DateTime?
-//   status     Int?      @default(1) @db.SmallInt
-
-//   title String?
-//   body  String? @db.Text
-
-//   tenant_id Int?
-//   tenant    Organization? @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
-//   @@map("posts")
-// }

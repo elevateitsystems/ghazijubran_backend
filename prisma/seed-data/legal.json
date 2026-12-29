@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "privacy-policy",
+    "title": "Privacy Policy",
+    "summary": "How ClinicsRx collects, uses and protects your information."
+  },
+  {
+    "slug": "terms-of-service",
+    "title": "Terms of Service",
+    "summary": "The terms that govern your use of the ClinicsRx platform."
+  },
+  {
+    "slug": "hipaa-notice",
+    "title": "HIPAA Notice",
+    "summary": "Notice of privacy practices for protected health information."
+  },
+  {
+    "slug": "telehealth-consent",
+    "title": "Telehealth Consent",
+    "summary": "Your consent to receive care through telehealth."
+  },
+  {
+    "slug": "cancellation-policy",
+    "title": "Cancellation Policy",
+    "summary": "How to pause or cancel your plan, and any applicable fees."
+  }
+]

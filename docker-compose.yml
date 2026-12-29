@@ -22,44 +22,19 @@ services:
       - -c
       - |
         mc alias set local http://minio:9000 minioadmin minioadmin
+        mc mb --ignore-existing local/clinicsrx-private
         tail -f /dev/null
 
   redis:
     image: redis:latest
     container_name: redis-server
     ports:
-      - '6379:6379'
+      - '127.0.0.1:10542:6379'
 
-  turnserver:
-    image: coturn/coturn
-    container_name: turn-server
-    restart: always
+  # Virus scanner. Optional in development: docker compose --profile scan up -d
+  clamav:
+    image: clamav/clamav-debian:stable
+    container_name: clamav-server
+    profiles: [scan]
     ports:
-      - '3478:3478/udp'
-      - '3478:3478/tcp'
-      - '5349:5349/tcp'
-      - '55000-55050:55000-55050/udp'
-    volumes:
-      - ./dockerfiles/coturn/turnserver.conf:/etc/turnserver.conf:ro
-    environment:
-      TURN_USERNAME: webrtc
-      TURN_PASSWORD: strongpassword
-
-  livekit:
-    image: livekit/livekit-server:latest
-    container_name: livekit-server
-    depends_on:
-      - turnserver
-    ports:
-      - '7880:7880/tcp'
-      - '7881:7881/tcp'
-      - '7881:7881/udp'
-      - '55100-55150:55100-55150/udp'
-    environment:
-      LIVEKIT_LOG_LEVEL: info
-      LIVEKIT_KEYS: '${LIVEKIT_API_KEY:-devkey}: ${LIVEKIT_API_SECRET:-devsecret}'
-    command: >
-      --dev
-      --bind 0.0.0.0
-      --node-ip 127.0.0.1
-      --udp-port 55100-55150
+      - '127.0.0.1:3310:3310'

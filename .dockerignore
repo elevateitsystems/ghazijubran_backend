@@ -1,2 +1,11 @@
+.git
+.github
+.vscode
+.claude
+.env*
 node_modules
 dist
+coverage
+docs
+test
+.private-storage

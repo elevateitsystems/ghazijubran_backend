@@ -1,0 +1,47 @@
+[
+  {
+    "id": "availability",
+    "question": "Where are telehealth services available?",
+    "answer": "Telehealth services may be available in all 50 states where clinically appropriate and permitted by law. Availability depends on your state and the treatment you're interested in — you'll confirm eligibility at the start of your online intake."
+  },
+  {
+    "id": "guaranteed",
+    "question": "Is treatment guaranteed?",
+    "answer": "No. Treatment is prescribed only when a U.S.-licensed provider determines it is clinically appropriate after reviewing your health history. Your provider may ask for more information, labs or a consultation before deciding."
+  },
+  {
+    "id": "speak-with-provider",
+    "question": "Do I need to speak with a provider?",
+    "answer": "Your online intake is reviewed by a licensed provider. Depending on your state or health history, a live video visit may be required — if so, we'll let you know and help you schedule it."
+  },
+  {
+    "id": "fda-approved",
+    "question": "Are compounded medications FDA-approved?",
+    "answer": "No. Compounded medications are not FDA-approved and have not been reviewed by the FDA for safety, effectiveness, or quality. They are prepared by state-licensed pharmacies for individual patients based on a provider's prescription."
+  },
+  {
+    "id": "emergency",
+    "question": "Can I use ClinicsRx for emergency care?",
+    "answer": "No. ClinicsRx is not for emergency medical care. If you are experiencing a medical emergency, call 911 or go to the nearest emergency room."
+  },
+  {
+    "id": "clinical-care",
+    "question": "Who provides the clinical care?",
+    "answer": "Clinical services are provided by independent, U.S.-licensed providers who make every prescribing decision. ClinicsRx provides the technology platform and patient support."
+  },
+  {
+    "id": "pharmacy",
+    "question": "Who handles pharmacy and prescription fulfillment?",
+    "answer": "Prescriptions, if approved, are dispensed by state-licensed U.S. pharmacies and shipped free in discreet packaging with step-by-step instructions."
+  },
+  {
+    "id": "message-doctor",
+    "question": "Can I message my doctor after I start treatment?",
+    "answer": "Yes. Once you have an account, you can message your clinician and our support team from the secure Patient Portal at any time about doses, side effects or adjusting your plan."
+  },
+  {
+    "id": "contact",
+    "question": "How do I contact the ClinicsRx team?",
+    "answer": "Email support@clinicsrx.com, book a free call with our team, or — if you're already a patient — send a secure message from your Patient Portal."
+  }
+]

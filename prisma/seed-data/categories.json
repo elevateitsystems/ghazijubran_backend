@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "weight-management",
+    "name": "Weight management",
+    "headline": "Personalized GLP-1 Treatments",
+    "subline": "for weight management",
+    "heroTitle": "Weight management care built around you",
+    "heroDescription": "Personalized GLP-1 treatments reviewed by a U.S.-licensed provider, with ongoing check-ins and free discreet shipping if prescribed.",
+    "chips": [
+      "Compounded Semaglutide",
+      "Compounded Tirzepatide"
+    ],
+    "image": "/images/cat-weight.jpg",
+    "faqIds": [
+      "guaranteed",
+      "speak-with-provider",
+      "fda-approved"
+    ],
+    "groups": [
+      {
+        "id": "glp-1",
+        "title": "Weight management",
+        "subtitle": "Personalized GLP-1 Treatments",
+        "productSlugs": [
+          "compounded-semaglutide",
+          "compounded-tirzepatide"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "anti-aging",
+    "name": "Anti-aging care",
+    "headline": "Hair Loss · Skin Care",
+    "subline": "for thinning and shedding; for texture, tone and fine lines",
+    "heroTitle": "Anti-aging care, reviewed by a provider",
+    "heroDescription": "Hair-loss and skincare treatments evaluated by a U.S.-licensed provider and shipped discreetly to your door if prescribed.",
+    "chips": [
+      "Hair Loss",
+      "Skin Care"
+    ],
+    "image": "/images/product-hairloss.jpg",
+    "faqIds": [
+      "guaranteed",
+      "speak-with-provider",
+      "fda-approved"
+    ],
+    "groups": [
+      {
+        "id": "hair-loss",
+        "title": "Hair loss",
+        "subtitle": "Anti-aging care · for thinning and shedding",
+        "productSlugs": [
+          "finasteride",
+          "minoxidil"
+        ]
+      },
+      {
+        "id": "skincare",
+        "title": "Skincare",
+        "subtitle": "Anti-aging care · for texture, tone and fine lines",
+        "productSlugs": [
+          "tretinoin-gel",
+          "cashmere-cream",
+          "ghk-cu-cream"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sexual-health",
+    "name": "Sexual health care",
+    "headline": "Sexual Health",
+    "subline": "for ED and low desire",
+    "heroTitle": "Sexual health care, handled discreetly",
+    "heroDescription": "ED and low-desire treatments reviewed by a U.S.-licensed provider, with private messaging and discreet shipping if prescribed.",
+    "chips": [
+      "Sildenafil",
+      "Tadalafil",
+      "PT-141"
+    ],
+    "image": "/images/cat-sexual.jpg",
+    "faqIds": [
+      "guaranteed",
+      "speak-with-provider",
+      "fda-approved"
+    ],
+    "groups": [
+      {
+        "id": "sexual-health",
+        "title": "Sexual health",
+        "subtitle": "For ED and low desire",
+        "productSlugs": [
+          "sildenafil",
+          "tadalafil",
+          "pt-141"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "peptides",
+    "name": "Peptides",
+    "headline": "Peptides",
+    "subline": "for energy and longevity",
+    "heroTitle": "Peptide therapy for energy and longevity",
+    "heroDescription": "Compounded peptide treatments evaluated by a U.S.-licensed provider, with ongoing support from your care team.",
+    "chips": [
+      "NAD+",
+      "Sermorelin",
+      "Glutathione"
+    ],
+    "image": "/images/cat-peptides.jpg",
+    "faqIds": [
+      "guaranteed",
+      "speak-with-provider",
+      "fda-approved"
+    ],
+    "groups": [
+      {
+        "id": "peptides",
+        "title": "Peptides",
+        "subtitle": "For energy and longevity",
+        "productSlugs": [
+          "nad-plus",
+          "sermorelin",
+          "glutathione"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "hormone-therapy",
+    "name": "Hormone therapy",
+    "headline": "Women's hormones (HRT) · Men's hormones (TRT)",
+    "subline": "for hormone balance, reviewed by a provider",
+    "heroTitle": "Hormone therapy, personalized by a provider",
+    "heroDescription": "Women's and men's hormone options evaluated by a U.S.-licensed provider. Your provider confirms the plan and price if treatment is appropriate.",
+    "chips": [
+      "Women's hormones",
+      "Men's hormones"
+    ],
+    "image": "/images/cat-hormone.jpg",
+    "faqIds": [
+      "guaranteed",
+      "speak-with-provider",
+      "fda-approved"
+    ],
+    "groups": [
+      {
+        "id": "womens-hormones",
+        "title": "Women's hormones",
+        "subtitle": "Hormone therapy (HRT)",
+        "productSlugs": [
+          "biest-progesterone",
+          "dhea-cream",
+          "estradiol-starter",
+          "liothyronine-t3-sr",
+          "methylcobalamin-b12",
+          "progesterone",
+          "t3-t4-thyroid-combo"
+        ]
+      },
+      {
+        "id": "mens-hormones",
+        "title": "Men's hormones",
+        "subtitle": "Hormone therapy (TRT)",
+        "productSlugs": [
+          "testosterone-cream",
+          "testosterone-troche",
+          "testosterone-cypionate",
+          "testosterone-enanthate",
+          "enclomiphene",
+          "hcg-10000-iu",
+          "anastrozole",
+          "kyzatrax",
+          "gonadorelin"
+        ]
+      }
+    ]
+  }
+]
